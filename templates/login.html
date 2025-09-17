@@ -1,14 +1,103 @@
 {% extends 'base.html' %}
 
-{% block title %}Login{% endblock %}
+{% block title %}Login | MorphX{% endblock %}
 
 {% block content %}
-    <h1>Login</h1>
-    <form action="/login" method="post">
-        <label for="username">Username:</label>
-        <input type="text" id="username" name="username" required><br><br>
-        <label for="password">Password:</label>
-        <input type="password" id="password" name="password" required><br><br>
-        <input type="submit" value="Login">
-    </form>
+<div class="auth-container">
+    <div class="auth-box" data-scroll="fade-in">
+        <h1 data-scroll="slide-down">Login</h1>
+        
+        {% if error %}
+        <div class="error-message" data-scroll="slide-up">
+            {{ error }}
+        </div>
+        {% endif %}
+        
+        <div id="loginFormContainer" data-skeleton-container data-skeleton-auto-load="true" data-skeleton-timeout="500">
+            <!-- Skeleton Form -->
+            <div class="skeleton-form">
+                <div class="skeleton-loader skeleton-form-label"></div>
+                <div class="skeleton-loader skeleton-form-input"></div>
+                
+                <div class="skeleton-loader skeleton-form-label" style="margin-top: 1.5rem;"></div>
+                <div class="skeleton-loader skeleton-form-input"></div>
+                
+                <div class="skeleton-loader skeleton-form-input" style="width: 1.5rem; height: 1.5rem; border-radius: 4px; margin-top: 1.5rem; display: inline-block;"></div>
+                <div class="skeleton-loader skeleton-form-label" style="width: 120px; height: 1rem; display: inline-block; margin-left: 0.5rem; vertical-align: middle;"></div>
+                
+                <div class="skeleton-loader skeleton-button" style="margin-top: 1.5rem;"></div>
+            </div>
+            
+            <!-- Actual Form Content -->
+            <div data-skeleton-content>
+                <form action="/login" method="post" id="login-form" data-loading="true">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    
+                    <div class="form-group">
+                        <label for="username">Email:</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" id="username" name="username" required 
+                                placeholder="your.email@example.com" autocomplete="email">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="password" name="password" required 
+                                placeholder="Your password" autocomplete="current-password">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="remember" name="remember" value="1">
+                        <label for="remember">Remember me</label>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="auth-links" data-scroll="slide-up">
+            <p>Don't have an account? <a href="{{ url_for('register') }}">Register here</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const loginForm = document.getElementById('login-form');
+        
+        if (loginForm) {
+            loginForm.addEventListener('submit', function(e) {
+                // Demo the skeleton loader
+                const loginFormContainer = document.getElementById('loginFormContainer');
+                
+                // Show loading state when form is submitted
+                if (loginFormContainer) {
+                    loginFormContainer.classList.remove('content-loaded');
+                    
+                    // Simulate form submission delay for demo purposes
+                    // Note: In a real app, you would remove this timeout and let the actual form submission handle it
+                    e.preventDefault();
+                    
+                    setTimeout(() => {
+                        loginFormContainer.classList.add('content-loaded');
+                        // Actually submit the form after the demo
+                        loginForm.submit();
+                    }, 2000);
+                }
+            });
+        }
+    });
+</script>
 {% endblock %}

@@ -1,9 +1,240 @@
 {% extends 'base.html' %}
 
-{% block title %}Profile{% endblock %}
+{% block title %}Profile | MorphX{% endblock %}
 
 {% block content %}
-    <h1>Profile</h1>
-    <p>Welcome, {{ session.username }}!</p>
-    <p>This is your profile page.</p>
+<div class="profile-container">
+    <div class="profile-header">
+        <h1><i class="fas fa-user-circle"></i> Your Profile</h1>
+        {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+        {% endif %}
+        {% if success %}
+        <div class="alert alert-success">{{ success }}</div>
+        {% endif %}
+    </div>
+    
+    <div class="profile-content">
+        <div class="profile-info card">
+            <div class="card-header">
+                <h2><i class="fas fa-id-card"></i> Account Information</h2>
+            </div>
+            <div class="card-body">
+                <div class="info-item">
+                    <span class="label"><i class="fas fa-envelope"></i> Email:</span>
+                    <span class="value">{{ session['username'] }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="label"><i class="fas fa-user-tag"></i> Account Type:</span>
+                    <span class="value">{% if session.get('is_admin') %}<span class="badge badge-admin">Administrator</span>{% else %}<span class="badge badge-user">User</span>{% endif %}</span>
+                </div>
+                <div class="info-item">
+                    <span class="label"><i class="fas fa-calendar-alt"></i> Member Since:</span>
+                    <span class="value">{{ user_created_at }}</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="profile-security card">
+            <div class="card-header">
+                <h2><i class="fas fa-shield-alt"></i> Security</h2>
+            </div>
+            <div class="card-body">
+                <form method="post" action="{{ url_for('change_password') }}" id="password-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    
+                    <div class="form-group">
+                        <label for="current_password">Current Password:</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="current_password" name="current_password" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="new_password">New Password:</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-key input-icon"></i>
+                            <input type="password" id="new_password" name="new_password" required 
+                                minlength="8" 
+                                pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*\W).{8,}" 
+                                title="Password must contain at least one number, one uppercase letter, one lowercase letter, one special character, and be at least 8 characters long">
+                        </div>
+                        <div class="password-strength">
+                            <div class="meter"></div>
+                            <div class="requirements">
+                                <ul>
+                                    <li class="requirement" id="length"><i class="fas fa-times"></i> At least 8 characters</li>
+                                    <li class="requirement" id="lowercase"><i class="fas fa-times"></i> One lowercase letter</li>
+                                    <li class="requirement" id="uppercase"><i class="fas fa-times"></i> One uppercase letter</li>
+                                    <li class="requirement" id="number"><i class="fas fa-times"></i> One number</li>
+                                    <li class="requirement" id="special"><i class="fas fa-times"></i> One special character</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirm_password">Confirm New Password:</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="confirm_password" name="confirm_password" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Change Password
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="profile-activity card">
+            <div class="card-header">
+                <h2><i class="fas fa-chart-line"></i> Your Activity</h2>
+            </div>
+            <div class="card-body">
+                <div class="activity-section">
+                    <h3><i class="fas fa-thumbs-up"></i> Your Upvotes</h3>
+                    {% if upvoted_resources %}
+                        <ul class="resource-list">
+                            {% for resource in upvoted_resources %}
+                                <li>
+                                    <a href="#resource-{{ resource.id }}" class="resource-link">
+                                        <i class="fas fa-external-link-alt"></i> {{ resource.name }}
+                                    </a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="empty-state"><i class="fas fa-info-circle"></i> You haven't upvoted any resources yet.</p>
+                    {% endif %}
+                </div>
+                
+                <div class="activity-section">
+                    <h3><i class="fas fa-comment-alt"></i> Your Status Updates</h3>
+                    {% if status_updates %}
+                        <ul class="update-list">
+                            {% for update in status_updates %}
+                                <li class="update-item">
+                                    <div class="update-resource"><i class="fas fa-bookmark"></i> {{ update.resource_name }}</div>
+                                    <div class="update-time"><i class="fas fa-clock"></i> {{ update.created_at }}</div>
+                                    <div class="update-message">{{ update.status_message }}</div>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="empty-state"><i class="fas fa-info-circle"></i> You haven't posted any status updates yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const newPasswordInput = document.getElementById('new_password');
+        const confirmInput = document.getElementById('confirm_password');
+        const form = document.getElementById('password-form');
+        
+        if (newPasswordInput) {
+            newPasswordInput.addEventListener('input', function() {
+                // Update password strength meter
+                updatePasswordRequirements(this.value);
+            });
+        }
+        
+        if (confirmInput && newPasswordInput) {
+            confirmInput.addEventListener('input', function() {
+                // Check password match
+                if (this.value !== newPasswordInput.value) {
+                    this.classList.add('error');
+                    // Add error message if not exists
+                    if (!this.nextElementSibling || !this.nextElementSibling.classList.contains('field-error')) {
+                        const errorMsg = document.createElement('div');
+                        errorMsg.className = 'field-error';
+                        errorMsg.textContent = 'Passwords do not match';
+                        this.parentNode.insertBefore(errorMsg, this.nextSibling);
+                    }
+                } else {
+                    this.classList.remove('error');
+                    // Remove error message if exists
+                    if (this.nextElementSibling && this.nextElementSibling.classList.contains('field-error')) {
+                        this.nextElementSibling.remove();
+                    }
+                }
+            });
+        }
+        
+        // Form validation
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                if (newPasswordInput.value !== confirmInput.value) {
+                    e.preventDefault();
+                    addErrorToInput(confirmInput, 'Passwords do not match!');
+                    confirmInput.focus();
+                }
+            });
+        }
+        
+        // Auto-hide alerts after 5 seconds
+        setTimeout(function() {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(function(alert) {
+                alert.style.opacity = '0';
+                setTimeout(function() {
+                    alert.style.display = 'none';
+                }, 500);
+            });
+        }, 5000);
+    });
+    
+    function updatePasswordRequirements(password) {
+        // Check each requirement
+        const requirements = {
+            length: password.length >= 8,
+            lowercase: /[a-z]/.test(password),
+            uppercase: /[A-Z]/.test(password),
+            number: /[0-9]/.test(password),
+            special: /[^a-zA-Z0-9]/.test(password)
+        };
+        
+        // Update UI for each requirement
+        for (const [id, met] of Object.entries(requirements)) {
+            const element = document.getElementById(id);
+            if (element) {
+                const icon = element.querySelector('i');
+                if (met) {
+                    element.classList.add('met');
+                    if (icon) icon.className = 'fas fa-check';
+                } else {
+                    element.classList.remove('met');
+                    if (icon) icon.className = 'fas fa-times';
+                }
+            }
+        }
+        
+        // Update meter
+        const meter = document.querySelector('.password-strength .meter');
+        if (meter) {
+            // Calculate strength as percentage of requirements met
+            const metCount = Object.values(requirements).filter(Boolean).length;
+            const percentage = (metCount / 5) * 100;
+            
+            meter.style.width = `${percentage}%`;
+            meter.className = 'meter';
+            
+            if (percentage < 40) {
+                meter.classList.add('weak');
+            } else if (percentage < 80) {
+                meter.classList.add('medium');
+            } else {
+                meter.classList.add('strong');
+            }
+        }
+    }
+</script>
 {% endblock %}

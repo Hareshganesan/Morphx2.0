@@ -1,0 +1,484 @@
+{% extends 'base.html' %}
+
+{% block title %}UI Components Demo | MorphX{% endblock %}
+
+{% block content %}
+<div class="page-header" data-scroll="fade-in">
+    <h1 data-scroll="slide-down">UI Components Demo</h1>
+    <p class="lead" data-scroll="slide-up">Explore MorphX's modern UI components and animations</p>
+</div>
+
+<!-- Skeleton Loaders Demo -->
+<div class="section" data-scroll="fade-in">
+    <div class="section-title" data-scroll="slide-up">
+        <h2>Skeleton Loaders</h2>
+        <p>Improve perceived performance with elegant loading states</p>
+    </div>
+    
+    <div class="card shadow mb-lg" data-scroll="slide-up">
+        <div class="card-header">
+            <h3>Skeleton Loader Controls</h3>
+        </div>
+        <div class="card-body">
+            <div class="flex items-center gap-md">
+                <button id="toggleSkeletons" class="btn btn-primary">
+                    <i class="fas fa-sync-alt"></i> Toggle All Skeletons
+                </button>
+                
+                <div class="flex items-center gap-sm">
+                    <label for="skeletonTimeout">Load Delay (ms):</label>
+                    <input type="number" id="skeletonTimeout" min="500" max="5000" step="500" value="2000" class="form-control" style="width: 100px;">
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="grid grid-2 md-grid-1 gap-lg">
+        <!-- Cards Skeleton -->
+        <div class="card shadow" data-scroll="slide-up" data-scroll-delay="100">
+            <div class="card-header">
+                <h3>Post Cards</h3>
+            </div>
+            <div class="card-body">
+                <div id="cardsSkeletonDemo" data-skeleton-container data-skeleton-auto-load="true" data-skeleton-timeout="2000">
+                    <!-- Skeleton Cards -->
+                    <div class="skeleton-post-card">
+                        <div class="skeleton-loader skeleton-post-image"></div>
+                        <div class="skeleton-post-content">
+                            <div class="skeleton-loader skeleton-post-title"></div>
+                            <div class="skeleton-loader skeleton-post-description"></div>
+                            <div class="skeleton-loader skeleton-post-description"></div>
+                            <div class="skeleton-loader skeleton-post-description" style="width: 70%;"></div>
+                            
+                            <div class="skeleton-post-meta">
+                                <div class="skeleton-loader skeleton-post-tag"></div>
+                                <div class="skeleton-loader skeleton-post-tag"></div>
+                                <div class="skeleton-loader skeleton-post-tag"></div>
+                            </div>
+                            
+                            <div class="skeleton-post-actions">
+                                <div class="skeleton-loader skeleton-post-button"></div>
+                                <div class="skeleton-loader skeleton-post-button"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Actual Content -->
+                    <div data-skeleton-content>
+                        <div class="post-card">
+                            <div class="post-image">
+                                <img src="https://picsum.photos/600/400?random=1" alt="Demo Image" class="lazy-image loaded">
+                            </div>
+                            <div class="post-content">
+                                <h2 class="post-title">Student Center</h2>
+                                <p class="post-description">The Student Center is currently operating at normal capacity with all services available.</p>
+                                
+                                <div class="post-tags">
+                                    <span class="tag crowd-medium">
+                                        <i class="fas fa-users"></i> Crowd: Medium
+                                    </span>
+                                    <span class="tag chips-yes">
+                                        <i class="fas fa-microchip"></i> Chips: Yes
+                                    </span>
+                                    <span class="tag queue-short">
+                                        <i class="fas fa-clock"></i> Queue: Short
+                                    </span>
+                                </div>
+                                
+                                <div class="post-actions">
+                                    <button class="btn btn-sm btn-outline btn-primary">
+                                        <i class="fas fa-fire"></i> <span class="upvote-count">42</span>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline btn-info">
+                                        <i class="fas fa-refresh"></i> Update Status
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Profile Skeleton -->
+        <div class="card shadow" data-scroll="slide-up" data-scroll-delay="200">
+            <div class="card-header">
+                <h3>User Profile</h3>
+            </div>
+            <div class="card-body">
+                <div id="profileSkeletonDemo" data-skeleton-container data-skeleton-auto-load="true" data-skeleton-timeout="2000">
+                    <!-- Skeleton Profile -->
+                    <div class="skeleton-profile">
+                        <div class="skeleton-profile-header">
+                            <div class="skeleton-loader skeleton-profile-avatar"></div>
+                            <div class="skeleton-profile-info">
+                                <div class="skeleton-loader skeleton-profile-name"></div>
+                                <div class="skeleton-loader skeleton-profile-bio"></div>
+                                <div class="skeleton-loader skeleton-profile-bio" style="width: 60%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skeleton-profile-stats">
+                            <div class="skeleton-loader skeleton-profile-stat"></div>
+                            <div class="skeleton-loader skeleton-profile-stat"></div>
+                            <div class="skeleton-loader skeleton-profile-stat"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Actual Content -->
+                    <div data-skeleton-content>
+                        <div class="profile-card">
+                            <div class="profile-header">
+                                <div class="profile-avatar">
+                                    <img src="https://ui-avatars.com/api/?name=John+Doe&background=0D8ABC&color=fff" alt="John Doe">
+                                </div>
+                                <div class="profile-info">
+                                    <h3 class="profile-name">John Doe</h3>
+                                    <p class="profile-bio">Computer Science student passionate about campus resources and technology innovations.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="profile-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">24</div>
+                                    <div class="stat-label">Updates</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">156</div>
+                                    <div class="stat-label">Upvotes</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">7</div>
+                                    <div class="stat-label">Subscriptions</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Form Skeleton -->
+        <div class="card shadow" data-scroll="slide-up" data-scroll-delay="300">
+            <div class="card-header">
+                <h3>Form Elements</h3>
+            </div>
+            <div class="card-body">
+                <div id="formSkeletonDemo" data-skeleton-container data-skeleton-auto-load="true" data-skeleton-timeout="2000">
+                    <!-- Skeleton Form -->
+                    <div class="skeleton-form">
+                        <div class="skeleton-form-group">
+                            <div class="skeleton-loader skeleton-form-label"></div>
+                            <div class="skeleton-loader skeleton-form-input"></div>
+                        </div>
+                        
+                        <div class="skeleton-form-group">
+                            <div class="skeleton-loader skeleton-form-label"></div>
+                            <div class="skeleton-loader skeleton-form-input"></div>
+                        </div>
+                        
+                        <div class="skeleton-form-group">
+                            <div class="skeleton-loader skeleton-form-label"></div>
+                            <div class="skeleton-loader skeleton-form-textarea"></div>
+                        </div>
+                        
+                        <div class="skeleton-loader skeleton-button"></div>
+                    </div>
+                    
+                    <!-- Actual Content -->
+                    <div data-skeleton-content>
+                        <form class="demo-form">
+                            <div class="form-group">
+                                <label for="demo-name">Name:</label>
+                                <input type="text" id="demo-name" class="form-control" placeholder="Your name">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="demo-email">Email:</label>
+                                <input type="email" id="demo-email" class="form-control" placeholder="your.email@example.com">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="demo-message">Message:</label>
+                                <textarea id="demo-message" class="form-control" rows="4" placeholder="Enter your message here..."></textarea>
+                            </div>
+                            
+                            <button type="button" class="btn btn-primary">Submit</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Table Skeleton -->
+        <div class="card shadow" data-scroll="slide-up" data-scroll-delay="400">
+            <div class="card-header">
+                <h3>Data Table</h3>
+            </div>
+            <div class="card-body">
+                <div id="tableSkeletonDemo" data-skeleton-container data-skeleton-auto-load="true" data-skeleton-timeout="2000">
+                    <!-- Skeleton Table -->
+                    <div class="skeleton-table">
+                        <div class="skeleton-table-header">
+                            <div class="skeleton-loader" style="height: 1.5rem;"></div>
+                        </div>
+                        
+                        <div class="skeleton-table-row">
+                            <div class="skeleton-loader skeleton-table-cell"></div>
+                        </div>
+                        
+                        <div class="skeleton-table-row">
+                            <div class="skeleton-loader skeleton-table-cell"></div>
+                        </div>
+                        
+                        <div class="skeleton-table-row">
+                            <div class="skeleton-loader skeleton-table-cell"></div>
+                        </div>
+                        
+                        <div class="skeleton-table-row">
+                            <div class="skeleton-loader skeleton-table-cell"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Actual Content -->
+                    <div data-skeleton-content>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Resource</th>
+                                    <th>Location</th>
+                                    <th>Status</th>
+                                    <th>Last Updated</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Library</td>
+                                    <td>Main Campus</td>
+                                    <td><span class="status-badge status-open">Open</span></td>
+                                    <td>2 hours ago</td>
+                                </tr>
+                                <tr>
+                                    <td>Computer Lab</td>
+                                    <td>Tech Building</td>
+                                    <td><span class="status-badge status-busy">Busy</span></td>
+                                    <td>1 hour ago</td>
+                                </tr>
+                                <tr>
+                                    <td>Cafeteria</td>
+                                    <td>Student Center</td>
+                                    <td><span class="status-badge status-open">Open</span></td>
+                                    <td>30 minutes ago</td>
+                                </tr>
+                                <tr>
+                                    <td>Gym</td>
+                                    <td>Sports Complex</td>
+                                    <td><span class="status-badge status-closed">Closed</span></td>
+                                    <td>5 hours ago</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Demo of Various Skeleton Types -->
+<div class="section" data-scroll="fade-in">
+    <div class="section-title" data-scroll="slide-up">
+        <h2>Skeleton Component Library</h2>
+        <p>Various skeleton loader components for different content types</p>
+    </div>
+    
+    <div class="card shadow" data-scroll="slide-up">
+        <div class="card-header">
+            <h3>Basic Skeleton Components</h3>
+        </div>
+        <div class="card-body">
+            <div id="componentSkeletonDemo" data-skeleton-container data-skeleton-auto-load="true" data-skeleton-timeout="2000">
+                <!-- Skeleton Components -->
+                <div class="grid grid-4 md-grid-2 sm-grid-1 gap-md">
+                    <div>
+                        <h4>Text Skeletons</h4>
+                        <div class="skeleton-loader skeleton-title"></div>
+                        <div class="skeleton-loader skeleton-text"></div>
+                        <div class="skeleton-loader skeleton-text"></div>
+                        <div class="skeleton-loader skeleton-text" style="width: 75%;"></div>
+                    </div>
+                    
+                    <div>
+                        <h4>Image Skeletons</h4>
+                        <div class="skeleton-loader skeleton-image"></div>
+                        <div class="flex justify-between mt-sm">
+                            <div class="skeleton-loader skeleton-avatar"></div>
+                            <div class="skeleton-loader skeleton-avatar skeleton-avatar-lg"></div>
+                            <div class="skeleton-loader skeleton-circle" style="width: 60px; height: 60px;"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4>Button Skeletons</h4>
+                        <div class="skeleton-loader skeleton-button"></div>
+                        <div class="flex justify-between mt-sm">
+                            <div class="skeleton-loader skeleton-button skeleton-button-sm"></div>
+                            <div class="skeleton-loader skeleton-button"></div>
+                            <div class="skeleton-loader skeleton-button skeleton-button-lg"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4>Badge Skeletons</h4>
+                        <div class="flex flex-wrap gap-sm">
+                            <div class="skeleton-loader skeleton-badge"></div>
+                            <div class="skeleton-loader skeleton-badge"></div>
+                            <div class="skeleton-loader skeleton-badge"></div>
+                        </div>
+                        <div class="flex justify-between mt-sm">
+                            <div class="skeleton-loader skeleton-post-tag"></div>
+                            <div class="skeleton-loader skeleton-post-tag"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Actual Content -->
+                <div data-skeleton-content>
+                    <div class="grid grid-4 md-grid-2 sm-grid-1 gap-md">
+                        <div>
+                            <h4>Text Components</h4>
+                            <h3 class="mb-sm">Page Title</h3>
+                            <p>This is a paragraph of text that shows what content will look like when loaded.</p>
+                            <p>Another line of text to demonstrate multi-line content in the same section.</p>
+                        </div>
+                        
+                        <div>
+                            <h4>Image Components</h4>
+                            <img src="https://picsum.photos/400/200?random=2" alt="Demo Image" class="img-fluid mb-sm">
+                            <div class="flex justify-between">
+                                <img src="https://ui-avatars.com/api/?name=A+B&size=40" alt="Avatar" class="avatar">
+                                <img src="https://ui-avatars.com/api/?name=C+D&size=60" alt="Avatar" class="avatar avatar-lg">
+                                <div class="circle-image" style="width: 60px; height: 60px; background-image: url('https://picsum.photos/60/60?random=3');"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4>Button Components</h4>
+                            <button class="btn btn-primary mb-sm">Primary Button</button>
+                            <div class="flex justify-between">
+                                <button class="btn btn-sm btn-outline btn-info">Small</button>
+                                <button class="btn btn-success">Medium</button>
+                                <button class="btn btn-lg btn-danger">Large</button>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4>Badge Components</h4>
+                            <div class="flex flex-wrap gap-sm">
+                                <span class="badge badge-primary">Primary</span>
+                                <span class="badge badge-success">Success</span>
+                                <span class="badge badge-danger">Danger</span>
+                            </div>
+                            <div class="flex justify-between mt-sm">
+                                <span class="tag crowd-low">Low Crowd</span>
+                                <span class="tag queue-medium">Medium Queue</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const toggleButton = document.getElementById('toggleSkeletons');
+        const timeoutInput = document.getElementById('skeletonTimeout');
+        
+        // Get all skeleton containers
+        const skeletonContainers = document.querySelectorAll('[data-skeleton-container]');
+        
+        // Initialize timeout value from input
+        let timeout = parseInt(timeoutInput.value) || 2000;
+        
+        // Toggle button handler
+        if (toggleButton) {
+            toggleButton.addEventListener('click', function() {
+                skeletonContainers.forEach(container => {
+                    if (container.classList.contains('content-loaded')) {
+                        // Hide content, show skeletons
+                        container.classList.remove('content-loaded');
+                        
+                        // Auto-show content after timeout
+                        setTimeout(() => {
+                            container.classList.add('content-loaded');
+                        }, timeout);
+                    } else {
+                        // Show content, hide skeletons
+                        container.classList.add('content-loaded');
+                    }
+                });
+            });
+        }
+        
+        // Timeout input handler
+        if (timeoutInput) {
+            timeoutInput.addEventListener('change', function() {
+                timeout = parseInt(this.value) || 2000;
+                
+                // Update all containers with new timeout
+                skeletonContainers.forEach(container => {
+                    container.dataset.skeletonTimeout = timeout;
+                });
+            });
+        }
+        
+        // Add individual toggle buttons to each demo
+        const demoContainers = [
+            { id: 'cardsSkeletonDemo', label: 'Cards' },
+            { id: 'profileSkeletonDemo', label: 'Profile' },
+            { id: 'formSkeletonDemo', label: 'Form' },
+            { id: 'tableSkeletonDemo', label: 'Table' },
+            { id: 'componentSkeletonDemo', label: 'Components' }
+        ];
+        
+        demoContainers.forEach(demo => {
+            const container = document.getElementById(demo.id);
+            if (container) {
+                const card = container.closest('.card');
+                if (card) {
+                    const header = card.querySelector('.card-header');
+                    if (header) {
+                        // Create toggle button
+                        const button = document.createElement('button');
+                        button.className = 'btn btn-sm btn-outline btn-primary float-right';
+                        button.innerHTML = `<i class="fas fa-sync-alt"></i> Toggle ${demo.label}`;
+                        
+                        // Add click handler
+                        button.addEventListener('click', function() {
+                            if (container.classList.contains('content-loaded')) {
+                                // Hide content, show skeletons
+                                container.classList.remove('content-loaded');
+                                
+                                // Auto-show content after timeout
+                                setTimeout(() => {
+                                    container.classList.add('content-loaded');
+                                }, timeout);
+                            } else {
+                                // Show content, hide skeletons
+                                container.classList.add('content-loaded');
+                            }
+                        });
+                        
+                        // Add button to header
+                        header.appendChild(button);
+                    }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

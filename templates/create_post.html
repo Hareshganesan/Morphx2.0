@@ -1,26 +1,197 @@
 {% extends 'base.html' %}
 
-{% block title %}Create Post{% endblock %}
+{% block title %}Create Post | MorphX{% endblock %}
 
 {% block content %}
-    <h1>Create New Post</h1>
-    <form method="post" enctype="multipart/form-data">
-        <label for="title">Title:</label><br>
-        <input type="text" id="title" name="title"><br><br>
-
-        <label for="description">Description:</label><br>
-        <textarea id="description" name="description" rows="4" cols="50"></textarea><br><br>
-
-
-        <label for="crowd">Crowd:</label><br>
-        <input type="text" id="crowd" name="crowd"><br><br>
-
-        <label for="chips">Chips:</label><br>
-        <input type="text" id="chips" name="chips"><br><br>
-
-        <label for="queue">Queue:</label><br>
-        <input type="text" id="queue" name="queue"><br><br>
-
-        <input type="submit" value="Create Post">
+<div class="create-post-container">
+    <h1><i class="fas fa-plus-circle"></i> Create New Resource</h1>
+    
+    {% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+    
+    <form method="post" enctype="multipart/form-data" class="create-post-form card">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        
+        <div class="card-body">
+            <div class="form-group">
+                <label for="title">Title: <span class="required">*</span></label>
+                <div class="input-with-icon">
+                    <i class="fas fa-heading input-icon"></i>
+                    <input type="text" id="title" name="title" value="{{ title_value or '' }}" required maxlength="100" 
+                           aria-describedby="title-character-count" placeholder="Enter resource title">
+                </div>
+                <div class="character-count" id="title-character-count"><span id="title-count">0</span>/100</div>
+            </div>
+    
+            <div class="form-group">
+                <label for="description">Description:</label>
+                <div class="input-with-icon textarea-with-icon">
+                    <i class="fas fa-align-left input-icon"></i>
+                    <textarea id="description" name="description" rows="4" maxlength="500" 
+                              aria-describedby="desc-character-count desc-help-text" 
+                              placeholder="Describe this resource">{{ description_value or '' }}</textarea>
+                </div>
+                <div class="character-count" id="desc-character-count"><span id="desc-count">0</span>/500</div>
+                <div class="help-text" id="desc-help-text">
+                    <i class="fas fa-info-circle"></i> Add details about this resource that would be helpful for others to know.
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="image">Resource Image:</label>
+                <div class="custom-file-input">
+                    <input type="file" id="image" name="image" accept="image/jpeg,image/png,image/gif">
+                    <label for="image"><i class="fas fa-upload"></i> Choose an image</label>
+                    <div class="file-name" id="file-name">No file selected</div>
+                </div>
+                <div class="help-text">
+                    <i class="fas fa-info-circle"></i> Upload an image of the resource (optional). Max size: 5MB. Formats: JPG, PNG, GIF.
+                </div>
+                <div class="image-preview" id="image-preview"></div>
+            </div>
+    
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="crowd">Crowd Level:</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-users input-icon"></i>
+                        <select id="crowd" name="crowd">
+                            <option value="Unknown" {% if crowd_value == 'Unknown' or not crowd_value %}selected{% endif %}>Unknown</option>
+                            <option value="Low" {% if crowd_value == 'Low' %}selected{% endif %}>Low</option>
+                            <option value="Medium" {% if crowd_value == 'Medium' %}selected{% endif %}>Medium</option>
+                            <option value="High" {% if crowd_value == 'High' %}selected{% endif %}>High</option>
+                        </select>
+                    </div>
+                </div>
+    
+                <div class="form-group">
+                    <label for="chips">Chips Available:</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-utensils input-icon"></i>
+                        <select id="chips" name="chips">
+                            <option value="Unknown" {% if chips_value == 'Unknown' or not chips_value %}selected{% endif %}>Unknown</option>
+                            <option value="Yes" {% if chips_value == 'Yes' %}selected{% endif %}>Yes</option>
+                            <option value="No" {% if chips_value == 'No' %}selected{% endif %}>No</option>
+                            <option value="Limited" {% if chips_value == 'Limited' %}selected{% endif %}>Limited</option>
+                        </select>
+                    </div>
+                </div>
+    
+                <div class="form-group">
+                    <label for="queue">Queue Length:</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-people-arrows input-icon"></i>
+                        <select id="queue" name="queue">
+                            <option value="Unknown" {% if queue_value == 'Unknown' or not queue_value %}selected{% endif %}>Unknown</option>
+                            <option value="None" {% if queue_value == 'None' %}selected{% endif %}>None</option>
+                            <option value="Short" {% if queue_value == 'Short' %}selected{% endif %}>Short (< 5 min)</option>
+                            <option value="Medium" {% if queue_value == 'Medium' %}selected{% endif %}>Medium (5-15 min)</option>
+                            <option value="Long" {% if queue_value == 'Long' %}selected{% endif %}>Long (> 15 min)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Create Resource
+                </button>
+                <a href="{{ url_for('index') }}" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Cancel
+                </a>
+            </div>
+        </div>
     </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Character counters and form enhancements
+    document.addEventListener('DOMContentLoaded', function() {
+        const titleInput = document.getElementById('title');
+        const descInput = document.getElementById('description');
+        const titleCount = document.getElementById('title-count');
+        const descCount = document.getElementById('desc-count');
+        const imageInput = document.getElementById('image');
+        const imagePreview = document.getElementById('image-preview');
+        const fileName = document.getElementById('file-name');
+        
+        // Initial count
+        titleCount.textContent = titleInput.value.length;
+        descCount.textContent = descInput.value.length;
+        
+        // Update on input
+        titleInput.addEventListener('input', function() {
+            titleCount.textContent = this.value.length;
+            if (this.value.length >= 90) {
+                titleCount.style.color = 'var(--error-color)';
+            } else {
+                titleCount.style.color = '';
+            }
+        });
+        
+        descInput.addEventListener('input', function() {
+            descCount.textContent = this.value.length;
+            if (this.value.length >= 450) {
+                descCount.style.color = 'var(--error-color)';
+            } else {
+                descCount.style.color = '';
+            }
+        });
+        
+        // Image preview and file name update
+        imageInput.addEventListener('change', function() {
+            // Clear previous preview
+            imagePreview.innerHTML = '';
+            
+            if (this.files && this.files[0]) {
+                // Update file name display
+                fileName.textContent = this.files[0].name;
+                
+                // Validate file size (5MB max)
+                const maxSize = 5 * 1024 * 1024; // 5MB
+                if (this.files[0].size > maxSize) {
+                    showToast('Image is too large. Maximum size is 5MB.', 'error');
+                    this.value = '';
+                    fileName.textContent = 'No file selected';
+                    return;
+                }
+                
+                // Create preview
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.alt = 'Image Preview';
+                    imagePreview.appendChild(img);
+                    
+                    // Add preview container class
+                    imagePreview.classList.add('has-preview');
+                };
+                reader.readAsDataURL(this.files[0]);
+            } else {
+                fileName.textContent = 'No file selected';
+            }
+        });
+        
+        // Form validation
+        const form = document.querySelector('.create-post-form');
+        form.addEventListener('submit', function(e) {
+            let valid = true;
+            
+            // Check title
+            if (!titleInput.value.trim()) {
+                e.preventDefault();
+                valid = false;
+                addErrorToInput(titleInput, 'Title is required');
+            }
+            
+            if (!valid) {
+                showToast('Please correct the errors before submitting.', 'error');
+            }
+        });
+    });
+</script>
 {% endblock %}

@@ -1,0 +1,394 @@
+/* Loading Animations and Spinners
+-------------------------------------------------- */
+/* 
+   Modern loading animations and spinners for the MorphX campus monitoring app
+   These animations provide visual feedback during async operations
+*/
+
+/* Base loading container */
+.loading-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Common styles for all spinners */
+.spinner {
+    display: inline-block;
+    position: relative;
+}
+
+/* Default spinner size variables */
+:root {
+    --spinner-size-sm: 24px;
+    --spinner-size-md: 40px;
+    --spinner-size-lg: 64px;
+    --spinner-thickness-sm: 2px;
+    --spinner-thickness-md: 3px;
+    --spinner-thickness-lg: 4px;
+    --spinner-color-primary: var(--primary-color, #4361ee);
+    --spinner-color-secondary: var(--secondary-color, #3f37c9);
+    --spinner-color-success: var(--success-color, #4cc9f0);
+    --spinner-color-danger: var(--danger-color, #f72585);
+    --spinner-color-warning: var(--warning-color, #f8961e);
+    --spinner-color-info: var(--info-color, #4895ef);
+    --spinner-color-light: rgba(255, 255, 255, 0.7);
+    --spinner-color-dark: rgba(0, 0, 0, 0.2);
+}
+
+/* Spinner sizes */
+.spinner-sm { 
+    width: var(--spinner-size-sm); 
+    height: var(--spinner-size-sm); 
+}
+.spinner-md { 
+    width: var(--spinner-size-md); 
+    height: var(--spinner-size-md); 
+}
+.spinner-lg { 
+    width: var(--spinner-size-lg); 
+    height: var(--spinner-size-lg); 
+}
+
+/* Spinner colors */
+.spinner-primary { --spinner-color: var(--spinner-color-primary); }
+.spinner-secondary { --spinner-color: var(--spinner-color-secondary); }
+.spinner-success { --spinner-color: var(--spinner-color-success); }
+.spinner-danger { --spinner-color: var(--spinner-color-danger); }
+.spinner-warning { --spinner-color: var(--spinner-color-warning); }
+.spinner-info { --spinner-color: var(--spinner-color-info); }
+.spinner-light { --spinner-color: var(--spinner-color-light); }
+.spinner-dark { --spinner-color: var(--spinner-color-dark); }
+
+/* ===== Spinner 1: Circle Border ===== */
+.spinner-border {
+    border-radius: 50%;
+    border: var(--spinner-thickness-md) solid var(--spinner-color-light);
+    border-top-color: var(--spinner-color, var(--spinner-color-primary));
+    animation: spin 0.8s linear infinite;
+}
+
+.spinner-border.spinner-sm { border-width: var(--spinner-thickness-sm); }
+.spinner-border.spinner-lg { border-width: var(--spinner-thickness-lg); }
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ===== Spinner 2: Grow/Shrink ===== */
+.spinner-grow {
+    background-color: var(--spinner-color, var(--spinner-color-primary));
+    border-radius: 50%;
+    animation: spinner-grow 0.75s linear infinite;
+    opacity: 0;
+}
+
+@keyframes spinner-grow {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 0;
+    }
+}
+
+/* ===== Spinner 3: Dots ===== */
+.spinner-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.spinner-dots span {
+    width: calc(var(--spinner-size-md) / 4);
+    height: calc(var(--spinner-size-md) / 4);
+    background-color: var(--spinner-color, var(--spinner-color-primary));
+    border-radius: 50%;
+    display: inline-block;
+    animation: dots-pulse 1.4s infinite ease-in-out both;
+}
+
+.spinner-dots.spinner-sm span { 
+    width: calc(var(--spinner-size-sm) / 4);
+    height: calc(var(--spinner-size-sm) / 4);
+    gap: 4px;
+}
+
+.spinner-dots.spinner-lg span { 
+    width: calc(var(--spinner-size-lg) / 4);
+    height: calc(var(--spinner-size-lg) / 4);
+    gap: 8px;
+}
+
+.spinner-dots span:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.spinner-dots span:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes dots-pulse {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+}
+
+/* ===== Spinner 4: Wave ===== */
+.spinner-wave {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: var(--spinner-size-md);
+    gap: 4px;
+}
+
+.spinner-wave span {
+    width: calc(var(--spinner-size-md) / 6);
+    background-color: var(--spinner-color, var(--spinner-color-primary));
+    height: 100%;
+    border-radius: 4px;
+    display: inline-block;
+    animation: wave-stretch 1.2s infinite ease-in-out;
+}
+
+.spinner-wave.spinner-sm { 
+    height: var(--spinner-size-sm);
+    gap: 2px;
+}
+
+.spinner-wave.spinner-sm span {
+    width: calc(var(--spinner-size-sm) / 6);
+    border-radius: 2px;
+}
+
+.spinner-wave.spinner-lg { 
+    height: var(--spinner-size-lg);
+    gap: 6px;
+}
+
+.spinner-wave.spinner-lg span {
+    width: calc(var(--spinner-size-lg) / 6);
+    border-radius: 6px;
+}
+
+.spinner-wave span:nth-child(1) { animation-delay: -1.2s; }
+.spinner-wave span:nth-child(2) { animation-delay: -1.1s; }
+.spinner-wave span:nth-child(3) { animation-delay: -1.0s; }
+.spinner-wave span:nth-child(4) { animation-delay: -0.9s; }
+.spinner-wave span:nth-child(5) { animation-delay: -0.8s; }
+
+@keyframes wave-stretch {
+    0%, 40%, 100% { transform: scaleY(0.4); }
+    20% { transform: scaleY(1); }
+}
+
+/* ===== Spinner 5: Circle with Dash ===== */
+.spinner-dash {
+    border-radius: 50%;
+    width: var(--spinner-size-md);
+    height: var(--spinner-size-md);
+    position: relative;
+}
+
+.spinner-dash:after, .spinner-dash:before {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+}
+
+.spinner-dash:after {
+    width: 100%;
+    height: 100%;
+    border: var(--spinner-thickness-md) solid transparent;
+    border-top-color: var(--spinner-color, var(--spinner-color-primary));
+    border-bottom-color: var(--spinner-color, var(--spinner-color-primary));
+    animation: spin 1.5s linear infinite;
+}
+
+.spinner-dash:before {
+    width: 100%;
+    height: 100%;
+    border: var(--spinner-thickness-md) solid transparent;
+    border-left-color: var(--spinner-color, var(--spinner-color-primary));
+    border-right-color: var(--spinner-color, var(--spinner-color-primary));
+    animation: spin 2s linear infinite;
+}
+
+.spinner-dash.spinner-sm {
+    width: var(--spinner-size-sm);
+    height: var(--spinner-size-sm);
+}
+
+.spinner-dash.spinner-sm:after, .spinner-dash.spinner-sm:before {
+    border-width: var(--spinner-thickness-sm);
+}
+
+.spinner-dash.spinner-lg {
+    width: var(--spinner-size-lg);
+    height: var(--spinner-size-lg);
+}
+
+.spinner-dash.spinner-lg:after, .spinner-dash.spinner-lg:before {
+    border-width: var(--spinner-thickness-lg);
+}
+
+/* ===== Fullpage Loading Overlay ===== */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.loading-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.loading-overlay.dark {
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+}
+
+.loading-overlay .loading-text {
+    margin-top: 20px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* ===== Loading Buttons ===== */
+.btn-loading {
+    position: relative;
+    color: transparent !important;
+    pointer-events: none;
+}
+
+.btn-loading::after {
+    content: '';
+    position: absolute;
+    top: calc(50% - 10px);
+    left: calc(50% - 10px);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-top-color: white;
+    animation: spin 0.8s linear infinite;
+}
+
+.btn-loading.btn-outline::after {
+    border: 2px solid rgba(0, 0, 0, 0.2);
+    border-top-color: var(--primary-color);
+}
+
+/* ===== Loading Progress Bar ===== */
+.loading-progress {
+    width: 100%;
+    height: 4px;
+    position: relative;
+    overflow: hidden;
+    background-color: rgba(0, 0, 0, 0.1);
+    border-radius: 2px;
+}
+
+.loading-progress::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 30%;
+    background-color: var(--spinner-color, var(--spinner-color-primary));
+    animation: progress-bar 2s infinite ease-in-out;
+    border-radius: 2px;
+}
+
+@keyframes progress-bar {
+    0% { left: -30%; width: 30%; }
+    50% { width: 50%; }
+    70% { width: 30%; }
+    100% { left: 100%; width: 30%; }
+}
+
+/* ===== Skeleton Loading ===== */
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s infinite;
+    border-radius: 4px;
+    height: 15px;
+    margin-bottom: 10px;
+}
+
+.skeleton.skeleton-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+.skeleton.skeleton-rect {
+    height: 120px;
+}
+
+@keyframes skeleton-loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Usage examples for each spinner type:
+
+<div class="spinner spinner-border spinner-md spinner-primary"></div>
+
+<div class="spinner spinner-grow spinner-md spinner-success"></div>
+
+<div class="spinner-dots spinner-md spinner-info">
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<div class="spinner-wave spinner-md spinner-warning">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<div class="spinner spinner-dash spinner-md spinner-danger"></div>
+
+<!-- Button with loading state -->
+<button class="btn btn-primary btn-loading">Loading...</button>
+
+<!-- Loading overlay -->
+<div class="loading-overlay active">
+    <div class="spinner spinner-border spinner-lg spinner-primary"></div>
+    <div class="loading-text">Loading data...</div>
+</div>
+
+<!-- Skeleton loading -->
+<div class="skeleton"></div>
+<div class="skeleton" style="width: 50%;"></div>
+<div class="skeleton" style="width: 80%;"></div>
+<div class="skeleton skeleton-circle"></div>
+<div class="skeleton skeleton-rect"></div>
+
+*/

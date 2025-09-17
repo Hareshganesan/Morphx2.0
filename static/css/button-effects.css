@@ -1,0 +1,410 @@
+/* Button Effects and Animations */
+.btn {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    transform: translateY(0);
+}
+
+/* Ripple Effect */
+.ripple-effect {
+    position: absolute;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.7);
+    transform: scale(0);
+    animation: ripple 0.6s ease-out;
+    pointer-events: none;
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* Hover & Focus Effects */
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Button States */
+.btn.loading {
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.btn.loading::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    border-top-color: currentColor;
+    border-right-color: currentColor;
+    animation: button-loading-spinner 0.8s linear infinite;
+    right: 10px;
+    top: calc(50% - 10px);
+}
+
+@keyframes button-loading-spinner {
+    from {
+        transform: rotate(0turn);
+    }
+    to {
+        transform: rotate(1turn);
+    }
+}
+
+/* Upvote Button Animation */
+.upvote-btn {
+    transition: all 0.3s ease;
+}
+
+.upvote-btn.upvoting {
+    background-color: rgba(var(--primary-rgb), 0.2);
+}
+
+.upvote-btn.upvoted {
+    animation: upvote-pulse 1.5s ease-out;
+}
+
+@keyframes upvote-pulse {
+    0% {
+        transform: scale(1);
+        background-color: rgba(var(--primary-rgb), 0.2);
+    }
+    25% {
+        transform: scale(1.15);
+        background-color: rgba(var(--primary-rgb), 0.3);
+    }
+    50% {
+        transform: scale(1);
+        background-color: rgba(var(--primary-rgb), 0.2);
+    }
+    100% {
+        transform: scale(1);
+        background-color: transparent;
+    }
+}
+
+/* Subscribe Button Animation */
+.subscribe-btn {
+    transition: all 0.3s ease;
+}
+
+.subscribe-btn.loading {
+    background-color: rgba(var(--accent-rgb), 0.2);
+}
+
+.subscribe-btn.subscribed {
+    animation: subscribed-pulse 0.3s ease-out;
+}
+
+@keyframes subscribed-pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+        background-color: var(--success-color);
+        color: white;
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.unsubscribe-btn.unsubscribed {
+    animation: unsubscribed-pulse 0.3s ease-out;
+}
+
+@keyframes unsubscribed-pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+        background-color: var(--warning-color);
+        color: white;
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Enhanced Form Submit Buttons */
+.form-btn {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.form-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+    );
+    transition: left 0.7s ease;
+}
+
+.form-btn:hover::before {
+    left: 100%;
+}
+
+.form-btn.success {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.form-btn.warning {
+    background-color: var(--warning-color);
+    color: white;
+}
+
+.form-btn.danger {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+/* Floating Action Button */
+.fab {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 99;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.fab:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.fab:active {
+    transform: translateY(0) scale(0.95);
+}
+
+.fab i {
+    font-size: 24px;
+    transition: transform 0.3s ease;
+}
+
+.fab:hover i {
+    transform: rotate(90deg);
+}
+
+/* Icon Buttons */
+.icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    background: transparent;
+    border: none;
+    color: var(--dark-text);
+    cursor: pointer;
+}
+
+.icon-btn:hover {
+    background: rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
+}
+
+.icon-btn:active {
+    transform: translateY(0);
+}
+
+.icon-btn.primary {
+    color: var(--primary-color);
+}
+
+.icon-btn.accent {
+    color: var(--accent-color);
+}
+
+.icon-btn.success {
+    color: var(--success-color);
+}
+
+.icon-btn.warning {
+    color: var(--warning-color);
+}
+
+.icon-btn.danger {
+    color: var(--danger-color);
+}
+
+/* Pulsing Effect for Notification Buttons */
+.has-notifications {
+    position: relative;
+}
+
+.has-notifications::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 10px;
+    height: 10px;
+    background-color: var(--danger-color);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(0.8);
+        box-shadow: 0 0 0 0 rgba(var(--danger-rgb), 0.7);
+    }
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 10px rgba(var(--danger-rgb), 0);
+    }
+    100% {
+        transform: scale(0.8);
+        box-shadow: 0 0 0 0 rgba(var(--danger-rgb), 0);
+    }
+}
+
+/* Back to Top Button */
+.back-to-top {
+    position: fixed;
+    bottom: -60px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--dark-bg);
+    color: var(--light-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    opacity: 0;
+    z-index: 98;
+}
+
+.back-to-top.visible {
+    bottom: 30px;
+    opacity: 0.7;
+}
+
+.back-to-top:hover {
+    opacity: 1;
+    transform: translateY(-5px);
+}
+
+/* Social Media Buttons */
+.social-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    background: var(--light-bg);
+    color: var(--dark-text);
+    margin: 0 5px;
+}
+
+.social-btn:hover {
+    transform: translateY(-3px) rotate(5deg);
+}
+
+.social-btn.facebook:hover {
+    background-color: #3b5998;
+    color: white;
+}
+
+.social-btn.twitter:hover {
+    background-color: #1da1f2;
+    color: white;
+}
+
+.social-btn.instagram:hover {
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    color: white;
+}
+
+.social-btn.linkedin:hover {
+    background-color: #0077b5;
+    color: white;
+}
+
+/* Submit button animation */
+.submit-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.submit-btn.submitting {
+    pointer-events: none;
+}
+
+.submit-btn.submitting .btn-text {
+    visibility: hidden;
+}
+
+.submit-btn.submitting::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 20px;
+    height: 20px;
+    margin-left: -10px;
+    margin-top: -10px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    border-top-color: currentColor;
+    border-right-color: currentColor;
+    animation: button-loading-spinner 0.8s linear infinite;
+}
+
+.submit-btn.submitted {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.submit-btn.submitted::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

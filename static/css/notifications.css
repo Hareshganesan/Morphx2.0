@@ -1,0 +1,142 @@
+/* Notifications and Subscriptions */
+.notifications-icon {
+    position: relative;
+    margin-right: 10px;
+}
+
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: var(--error-color);
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 0.7rem;
+    min-width: 18px;
+    text-align: center;
+}
+
+.notifications-container,
+.subscriptions-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.notifications-controls {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.notification-card {
+    background: var(--card-bg);
+    border-radius: 6px;
+    box-shadow: var(--shadow);
+    padding: 15px;
+    margin-bottom: 15px;
+    border-left: 3px solid var(--primary-color);
+    transition: all 0.3s ease;
+}
+
+.notification-card.unread {
+    border-left-color: var(--accent-color);
+    background-color: #f0f8ff;
+}
+
+.notification-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.notification-time {
+    color: var(--light-text);
+    font-size: 0.8rem;
+}
+
+.notification-content {
+    margin-bottom: 10px;
+}
+
+.notification-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.mark-read-btn {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+.subscriptions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.subscription-card {
+    background: var(--card-bg);
+    border-radius: 6px;
+    box-shadow: var(--shadow);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.subscription-header {
+    margin-bottom: 15px;
+}
+
+.subscription-date {
+    color: var(--light-text);
+    font-size: 0.8rem;
+    display: block;
+    margin-top: 5px;
+}
+
+.subscription-content {
+    flex: 1;
+    margin-bottom: 15px;
+}
+
+.subscription-actions {
+    display: flex;
+    justify-content: space-between;
+}
+
+.status-info {
+    background-color: #f9f9f9;
+    padding: 10px;
+    border-radius: 4px;
+    margin-top: 10px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    background: #f9f9f9;
+    border-radius: 6px;
+    margin: 20px 0;
+}
+
+.empty-state p {
+    margin-bottom: 10px;
+    color: var(--light-text);
+}
+
+.subscribe-btn,
+.unsubscribe-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.subscribe-btn i,
+.unsubscribe-btn i {
+    font-size: 0.9rem;
+}

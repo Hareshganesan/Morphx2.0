@@ -1,9 +1,326 @@
 {% extends 'base.html' %}
 
-{% block title %}Admin{% endblock %}
+{% block title %}Admin Dashboard | MorphX{% endblock %}
 
 {% block content %}
+<div class="admin-container">
     <h1>Admin Dashboard</h1>
-    <p>Welcome, Admin!</p>
-    <p>This is the admin dashboard.</p>
+    
+    <div class="admin-tabs">
+        <button class="tab-button active" onclick="openTab(event, 'users')">Users</button>
+        <button class="tab-button" onclick="openTab(event, 'resources')">Resources</button>
+        <button class="tab-button" onclick="openTab(event, 'reports')">Reports</button>
+        <button class="tab-button" onclick="openTab(event, 'storage')">Storage</button>
+        <button class="tab-button" onclick="openTab(event, 'settings')">Settings</button>
+    </div>
+    
+    <!-- Users Tab -->
+    <div id="users" class="tab-content active">
+        <div class="admin-section">
+            <h2>User Management</h2>
+            <div class="search-filter">
+                <input type="text" id="user-search" placeholder="Search users..." onkeyup="filterTable('user-search', 'users-table')">
+            </div>
+            
+            <table id="users-table" class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Email</th>
+                        <th>Created At</th>
+                        <th>Last Sign In</th>
+                        <th>Admin</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if users %}
+                        {% for user in users %}
+                            <tr>
+                                <td>{{ user.email }}</td>
+                                <td>{{ user.created_at }}</td>
+                                <td>{{ user.last_sign_in_at or 'Never' }}</td>
+                                <td>
+                                    {% if user.email in config.ADMIN_EMAILS %}
+                                        <span class="badge admin">Yes</span>
+                                    {% else %}
+                                        <span class="badge">No</span>
+                                    {% endif %}
+                                </td>
+                                <td class="actions">
+                                    <button class="btn-small btn-primary" onclick="toggleAdminStatus('{{ user.id }}', '{{ user.email }}')">Toggle Admin</button>
+                                    <button class="btn-small btn-danger" onclick="confirmUserAction('{{ user.id }}', 'disable')">Disable</button>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="5">No users found</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Resources Tab -->
+    <div id="resources" class="tab-content">
+        <div class="admin-section">
+            <h2>Resource Management</h2>
+            <div class="search-filter">
+                <input type="text" id="resource-search" placeholder="Search resources..." onkeyup="filterTable('resource-search', 'resources-table')">
+            </div>
+            
+            <table id="resources-table" class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Created By</th>
+                        <th>Created At</th>
+                        <th>Image</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if resources %}
+                        {% for resource in resources %}
+                            <tr>
+                                <td>{{ resource.name }}</td>
+                                <td>{{ resource.user_id }}</td>
+                                <td>{{ resource.created_at }}</td>
+                                <td>
+                                    {% if resource.image_url %}
+                                        <a href="{{ resource.image_url }}" target="_blank">View</a>
+                                    {% else %}
+                                        None
+                                    {% endif %}
+                                </td>
+                                <td class="actions">
+                                    <button class="btn-small btn-danger" onclick="confirmResourceAction('{{ resource.id }}', 'delete')">Delete</button>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="5">No resources found</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Reports Tab -->
+    <div id="reports" class="tab-content">
+        <div class="admin-section">
+            <h2>Reported Content</h2>
+            
+            {% if reports %}
+                {% for report in reports %}
+                    <div class="report-card">
+                        <div class="report-header">
+                            <h3>Report #{{ report.id }}</h3>
+                            <span class="report-date">{{ report.created_at }}</span>
+                        </div>
+                        <div class="report-body">
+                            <p><strong>Reported by:</strong> {{ report.reporter_id }}</p>
+                            <p><strong>Content ID:</strong> {{ report.content_id }}</p>
+                            <p><strong>Type:</strong> {{ report.content_type }}</p>
+                            <p><strong>Reason:</strong> {{ report.reason }}</p>
+                            <p><strong>Description:</strong> {{ report.description }}</p>
+                        </div>
+                        <div class="report-actions">
+                            <button class="btn-small btn-primary" onclick="viewReportedContent('{{ report.content_id }}', '{{ report.content_type }}')">View Content</button>
+                            <button class="btn-small btn-danger" onclick="removeReportedContent('{{ report.content_id }}', '{{ report.content_type }}')">Remove Content</button>
+                            <button class="btn-small btn-secondary" onclick="dismissReport('{{ report.id }}')">Dismiss Report</button>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>No reported content found.</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Storage Tab -->
+    <div id="storage" class="tab-content">
+        <div class="admin-section">
+            <h2>Storage Management</h2>
+            
+            <div class="storage-info">
+                <h3>Storage Buckets</h3>
+                {% if storage_info.buckets %}
+                    <ul class="bucket-list">
+                        {% for bucket in storage_info.buckets %}
+                            <li>
+                                <span class="bucket-name">{{ bucket }}</span>
+                                <div class="bucket-actions">
+                                    <button class="btn-small btn-primary" onclick="viewBucketContents('{{ bucket }}')">View Contents</button>
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% elif storage_info.error %}
+                    <p class="error">{{ storage_info.error }}</p>
+                {% else %}
+                    <p>No storage buckets found.</p>
+                {% endif %}
+            </div>
+            
+            <div class="create-bucket">
+                <h3>Create New Bucket</h3>
+                <form id="bucket-form" onsubmit="createBucket(event)">
+                    <div class="form-group">
+                        <input type="text" id="bucket-name" name="bucket-name" placeholder="Bucket name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="bucket-public" name="bucket-public"> 
+                            Make bucket public
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create Bucket</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Settings Tab -->
+    <div id="settings" class="tab-content">
+        <div class="admin-section">
+            <h2>Application Settings</h2>
+            
+            <div class="setting-card">
+                <h3>Admin Users</h3>
+                <p>These email addresses have administrator privileges:</p>
+                <ul class="admin-list">
+                    {% for admin_email in config.ADMIN_EMAILS %}
+                        <li>{{ admin_email }}</li>
+                    {% else %}
+                        <li>No admin emails configured</li>
+                    {% endfor %}
+                </ul>
+                <p class="help-text">To add or remove admin users, update the ADMIN_EMAILS environment variable.</p>
+            </div>
+            
+            <div class="setting-card">
+                <h3>Environment</h3>
+                <p><strong>Flask Environment:</strong> {{ config.get('FLASK_ENV', 'development') }}</p>
+                <p><strong>Debug Mode:</strong> {{ 'Enabled' if config.get('DEBUG', False) else 'Disabled' }}</p>
+                <p><strong>Session Security:</strong> 
+                    {% if config.get('SESSION_COOKIE_SECURE') %}
+                        <span class="badge secure">Secure</span>
+                    {% else %}
+                        <span class="badge warning">Insecure (Development Only)</span>
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Tab functionality
+    function openTab(evt, tabName) {
+        // Hide all tab content
+        var tabContents = document.getElementsByClassName("tab-content");
+        for (var i = 0; i < tabContents.length; i++) {
+            tabContents[i].classList.remove("active");
+        }
+        
+        // Deactivate all tab buttons
+        var tabButtons = document.getElementsByClassName("tab-button");
+        for (var i = 0; i < tabButtons.length; i++) {
+            tabButtons[i].classList.remove("active");
+        }
+        
+        // Show the selected tab content and activate the button
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+    
+    // Filter table based on search input
+    function filterTable(inputId, tableId) {
+        var input = document.getElementById(inputId);
+        var filter = input.value.toUpperCase();
+        var table = document.getElementById(tableId);
+        var tr = table.getElementsByTagName("tr");
+        
+        for (var i = 1; i < tr.length; i++) { // Start from 1 to skip header
+            var found = false;
+            var td = tr[i].getElementsByTagName("td");
+            
+            for (var j = 0; j < td.length; j++) {
+                if (td[j]) {
+                    var txtValue = td[j].textContent || td[j].innerText;
+                    if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                        found = true;
+                        break;
+                    }
+                }
+            }
+            
+            tr[i].style.display = found ? "" : "none";
+        }
+    }
+    
+    // Admin actions - These would need backend implementation
+    function toggleAdminStatus(userId, email) {
+        if (confirm(`Are you sure you want to toggle admin status for ${email}?`)) {
+            // Send AJAX request to toggle admin status
+            // This would need a backend endpoint
+        }
+    }
+    
+    function confirmUserAction(userId, action) {
+        if (confirm(`Are you sure you want to ${action} this user?`)) {
+            // Send AJAX request to perform action
+            // This would need a backend endpoint
+        }
+    }
+    
+    function confirmResourceAction(resourceId, action) {
+        if (confirm(`Are you sure you want to ${action} this resource?`)) {
+            // Send AJAX request to perform action
+            // This would need a backend endpoint
+        }
+    }
+    
+    function viewReportedContent(contentId, contentType) {
+        // Navigate to the content or open a modal
+        window.open(`/view_content/${contentType}/${contentId}`, '_blank');
+    }
+    
+    function removeReportedContent(contentId, contentType) {
+        if (confirm(`Are you sure you want to remove this ${contentType}?`)) {
+            // Send AJAX request to remove content
+            // This would need a backend endpoint
+        }
+    }
+    
+    function dismissReport(reportId) {
+        if (confirm('Are you sure you want to dismiss this report?')) {
+            // Send AJAX request to dismiss report
+            // This would need a backend endpoint
+        }
+    }
+    
+    function viewBucketContents(bucketName) {
+        // Navigate to bucket contents page or open a modal
+        window.open(`/admin/storage/${bucketName}`, '_blank');
+    }
+    
+    function createBucket(event) {
+        event.preventDefault();
+        
+        var bucketName = document.getElementById('bucket-name').value;
+        var isPublic = document.getElementById('bucket-public').checked;
+        
+        // Send AJAX request to create bucket
+        // This would need a backend endpoint
+        
+        alert(`Creating bucket: ${bucketName} (Public: ${isPublic})`);
+    }
+</script>
 {% endblock %}

@@ -1,0 +1,225 @@
+/* Theme Switcher Styles
+-------------------------------------------------- */
+/* 
+   Modern theme switching system for the MorphX campus monitoring app
+   Allows users to toggle between light and dark modes with smooth transitions
+*/
+
+:root {
+    /* Default (Light) Theme Variables */
+    --bg-color: #f8f9fa;
+    --surface-color: #ffffff;
+    --text-color: #333333;
+    --text-muted: #6c757d;
+    --border-color: #e1e4e8;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    
+    /* Theme transition duration */
+    --theme-transition: 0.3s;
+}
+
+/* Dark Theme Variables */
+[data-theme="dark"] {
+    --bg-color: #212529;
+    --surface-color: #2d3339;
+    --text-color: #f8f9fa;
+    --text-muted: #adb5bd;
+    --border-color: #495057;
+    --shadow-color: rgba(0, 0, 0, 0.5);
+    
+    /* Additional contrast variables */
+    --nav-text: #ffffff;
+    --heading-color: #ffffff;
+    --link-color: #4dabf7;
+    --border-subtle: #6c757d;
+}
+
+/* Theme Transition Effects */
+body, .card, .post-card, .nav-menu, .main-nav, .site-footer, 
+.filter-bar, .empty-state, .stat-card, .toast, input, select, 
+textarea, button, .modal, .tooltip, .loading-overlay {
+    transition: background-color var(--theme-transition) ease,
+                color var(--theme-transition) ease,
+                border-color var(--theme-transition) ease,
+                box-shadow var(--theme-transition) ease;
+}
+
+/* Apply theme colors to common elements */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+.card, .post-card, .toast, .modal, .dropdown-content, 
+.filter-bar, .user-dropdown-content, .toast-container .toast {
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+
+.card-header, .toast-header, .modal-header, .section-title h2 {
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+
+input, select, textarea, .search-input {
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+
+input::placeholder, textarea::placeholder {
+    color: var(--text-muted);
+}
+
+/* Dark mode adjustments for specific components */
+[data-theme="dark"] .card {
+    box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+[data-theme="dark"] .btn-light {
+    background-color: #495057;
+    color: var(--text-color);
+}
+
+[data-theme="dark"] .btn-outline {
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .table {
+    color: var(--text-color);
+}
+
+[data-theme="dark"] .table thead th {
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .table td, [data-theme="dark"] .table th {
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] code {
+    background-color: #343a40;
+}
+
+[data-theme="dark"] .placeholder-image {
+    background-color: #343a40;
+    color: var(--text-muted);
+}
+
+/* Theme Switch Control */
+.theme-switch-wrapper {
+    display: flex;
+    align-items: center;
+    margin-left: 1rem;
+}
+
+.theme-switch {
+    display: inline-block;
+    position: relative;
+    width: 50px;
+    height: 24px;
+}
+
+.theme-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 24px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--primary-color, #4361ee);
+}
+
+input:focus + .slider {
+    box-shadow: 0 0 1px var(--primary-color, #4361ee);
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+.slider .fa-sun {
+    position: absolute;
+    left: 6px;
+    top: 5px;
+    font-size: 14px;
+    color: #ffc107;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.slider .fa-moon {
+    position: absolute;
+    right: 6px;
+    top: 5px;
+    font-size: 14px;
+    color: #6c757d;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+input:checked + .slider .fa-sun {
+    opacity: 0;
+}
+
+input:checked + .slider .fa-moon {
+    opacity: 1;
+    color: #f8f9fa;
+}
+
+/* Theme icon in mobile menu */
+.theme-icon-mobile {
+    margin-right: 0.5rem;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+}
+
+.theme-icon-mobile:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] .theme-icon-mobile:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Theme Switch Animation */
+.theme-transition {
+    animation: theme-fade 0.5s ease;
+}
+
+@keyframes theme-fade {
+    0% {
+        opacity: 0.8;
+    }
+    100% {
+        opacity: 1;
+    }
+}

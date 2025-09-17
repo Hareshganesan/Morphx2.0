@@ -1,0 +1,233 @@
+/* Modern Color Scheme */
+
+:root {
+    /* Base colors */
+    --primary-color: #2196F3;  /* Blue */
+    --primary-light: #E3F2FD;
+    --primary-dark: #1976D2;
+    
+    --secondary-color: #FF4081;  /* Pink */
+    --secondary-light: #FF80AB;
+    --secondary-dark: #C51162;
+    
+    --success-color: #4CAF50;  /* Green */
+    --success-light: #A5D6A7;
+    --success-dark: #2E7D32;
+    
+    --warning-color: #FFC107;  /* Amber */
+    --warning-light: #FFE082;
+    --warning-dark: #FFA000;
+    
+    --error-color: #F44336;  /* Red */
+    --error-light: #FFCDD2;
+    --error-dark: #C62828;
+    
+    --info-color: #00BCD4;  /* Cyan */
+    --info-light: #B2EBF2;
+    --info-dark: #00838F;
+    
+    /* Neutral colors */
+    --background-color: #F5F7FA;
+    --card-color: #FFFFFF;
+    --border-color: #E0E0E0;
+    
+    /* Text colors */
+    --text-color: #212121;
+    --light-text: #757575;
+    --muted-text: #9E9E9E;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    --gradient-secondary: linear-gradient(135deg, var(--secondary-color) 0%, var(--secondary-dark) 100%);
+    --gradient-success: linear-gradient(135deg, var(--success-color) 0%, var(--success-dark) 100%);
+    --gradient-warning: linear-gradient(135deg, var(--warning-color) 0%, var(--warning-dark) 100%);
+    --gradient-error: linear-gradient(135deg, var(--error-color) 0%, var(--error-dark) 100%);
+    --gradient-info: linear-gradient(135deg, var(--info-color) 0%, var(--info-dark) 100%);
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+    --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+    --shadow-xl: 0 20px 25px rgba(0,0,0,0.1);
+    
+    /* Border radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 20px;
+    --radius-full: 9999px;
+}
+
+/* Dark Mode - These will be activated with a .dark-mode class on the body */
+.dark-mode {
+    --primary-color: #90CAF9;
+    --primary-light: #1E3A5F;
+    --primary-dark: #64B5F6;
+    
+    --secondary-color: #FF80AB;
+    --secondary-light: #4A2532;
+    --secondary-dark: #F06292;
+    
+    --success-color: #81C784;
+    --success-light: #1B4D1C;
+    --success-dark: #66BB6A;
+    
+    --warning-color: #FFD54F;
+    --warning-light: #4D3B00;
+    --warning-dark: #FFCA28;
+    
+    --error-color: #E57373;
+    --error-light: #4C1A1A;
+    --error-dark: #EF5350;
+    
+    --info-color: #4DD0E1;
+    --info-light: #003640;
+    --info-dark: #26C6DA;
+    
+    --background-color: #121212;
+    --card-color: #1E1E1E;
+    --border-color: #333333;
+    
+    --text-color: #E0E0E0;
+    --light-text: #BDBDBD;
+    --muted-text: #757575;
+    
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.3);
+    --shadow-lg: 0 10px 15px rgba(0,0,0,0.3);
+    --shadow-xl: 0 20px 25px rgba(0,0,0,0.3);
+}
+
+/* Accessible High Contrast Mode */
+.high-contrast {
+    --primary-color: #0074D9;
+    --primary-light: #B3D9FF;
+    --primary-dark: #004D99;
+    
+    --secondary-color: #FF4136;
+    --secondary-light: #FFCCC9;
+    --secondary-dark: #B30900;
+    
+    --success-color: #2ECC40;
+    --success-light: #C3F0C8;
+    --success-dark: #1B7926;
+    
+    --warning-color: #FF851B;
+    --warning-light: #FFDFBF;
+    --warning-dark: #B35900;
+    
+    --error-color: #FF4136;
+    --error-light: #FFCCC9;
+    --error-dark: #B30900;
+    
+    --info-color: #39CCCC;
+    --info-light: #C5F0F0;
+    --info-dark: #008080;
+    
+    --background-color: #FFFFFF;
+    --card-color: #F2F2F2;
+    --border-color: #000000;
+    
+    --text-color: #000000;
+    --light-text: #333333;
+    --muted-text: #666666;
+}
+
+/* Blueprint Theme */
+.blueprint-theme {
+    --primary-color: #007ACC;
+    --primary-light: #E6F3FB;
+    --primary-dark: #005999;
+    
+    --secondary-color: #0098B7;
+    --secondary-light: #E1F5F9;
+    --secondary-dark: #006B84;
+    
+    --success-color: #107C10;
+    --success-light: #E2F1E2;
+    --success-dark: #0B530B;
+    
+    --warning-color: #D83B01;
+    --warning-light: #FBE9E7;
+    --warning-dark: #A32C01;
+    
+    --error-color: #E81123;
+    --error-light: #FCE4E7;
+    --error-dark: #B90C1C;
+    
+    --info-color: #004E8C;
+    --info-light: #E6EEF7;
+    --info-dark: #00376C;
+    
+    --background-color: #F0F2F5;
+    --card-color: #FFFFFF;
+    --border-color: #CCCCCC;
+    
+    --text-color: #333333;
+    --light-text: #666666;
+    --muted-text: #999999;
+}
+
+/* Sunset Theme */
+.sunset-theme {
+    --primary-color: #FF5722;
+    --primary-light: #FFEBE4;
+    --primary-dark: #C41C00;
+    
+    --secondary-color: #FF9800;
+    --secondary-light: #FFF3E0;
+    --secondary-dark: #C66900;
+    
+    --success-color: #8BC34A;
+    --success-light: #F1F8E9;
+    --success-dark: #558B2F;
+    
+    --warning-color: #FFEB3B;
+    --warning-light: #FFFDE7;
+    --warning-dark: #FBC02D;
+    
+    --error-color: #F44336;
+    --error-light: #FFEBEE;
+    --error-dark: #C62828;
+    
+    --info-color: #03A9F4;
+    --info-light: #E1F5FE;
+    --info-dark: #0277BD;
+    
+    --background-color: #FAFAFA;
+    --card-color: #FFFFFF;
+    --border-color: #E0E0E0;
+    
+    --text-color: #212121;
+    --light-text: #757575;
+    --muted-text: #9E9E9E;
+}
+
+/* Apply current theme to components */
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Color utility classes */
+.text-primary { color: var(--primary-color); }
+.text-secondary { color: var(--secondary-color); }
+.text-success { color: var(--success-color); }
+.text-warning { color: var(--warning-color); }
+.text-error { color: var(--error-color); }
+.text-info { color: var(--info-color); }
+
+.bg-primary { background-color: var(--primary-color); }
+.bg-secondary { background-color: var(--secondary-color); }
+.bg-success { background-color: var(--success-color); }
+.bg-warning { background-color: var(--warning-color); }
+.bg-error { background-color: var(--error-color); }
+.bg-info { background-color: var(--info-color); }
+
+.gradient-primary { background: var(--gradient-primary); }
+.gradient-secondary { background: var(--gradient-secondary); }
+.gradient-success { background: var(--gradient-success); }
+.gradient-warning { background: var(--gradient-warning); }
+.gradient-error { background: var(--gradient-error); }
+.gradient-info { background: var(--gradient-info); }

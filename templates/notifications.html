@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+
+{% block title %}Notifications{% endblock %}
+
+{% block content %}
+<div class="notifications-container">
+    <div class="page-header">
+        <h1>Your Notifications</h1>
+    </div>
+    
+    <div class="notifications-controls">
+        <button id="mark-all-read" class="btn btn-secondary">Mark All as Read</button>
+    </div>
+    
+    <div class="notifications-list">
+        {% if notifications %}
+            {% for notification in notifications %}
+                <div class="notification-card {% if not notification.read %}unread{% endif %}" data-id="{{ notification.id }}">
+                    <div class="notification-header">
+                        <span class="notification-time">{{ notification.created_at }}</span>
+                        <button class="mark-read-btn" title="Mark as read">✓</button>
+                    </div>
+                    <div class="notification-content">
+                        <p>{{ notification.message }}</p>
+                    </div>
+                    <div class="notification-actions">
+                        <a href="{{ url_for('view_resource', resource_id=notification.resource_id) }}" class="btn-small btn-primary">View Resource</a>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <p>You don't have any notifications yet.</p>
+                <p>Subscribe to resources to get notifications when they are updated.</p>
+            </div>
+        {% endif %}
+    </div>
+    
+    <div class="subscriptions-section">
+        <h2>Your Subscriptions</h2>
+        
+        <div class="subscriptions-list">
+            {% if subscriptions %}
+                {% for subscription in subscriptions %}
+                    <div class="subscription-card" data-id="{{ subscription.id }}">
+                        <div class="subscription-info">
+                            <h3>{{ subscription.resource_name }}</h3>
+                            <span class="subscription-date">Subscribed on {{ subscription.created_at }}</span>
+                        </div>
+                        <div class="subscription-actions">
+                            <a href="{{ url_for('view_resource', resource_id=subscription.resource_id) }}" class="btn-small btn-primary">View</a>
+                            <button class="btn-small btn-danger unsubscribe-btn" data-id="{{ subscription.id }}">Unsubscribe</button>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <p>You are not subscribed to any resources.</p>
+                    <p>Visit a resource page and click 'Subscribe' to receive updates.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Mark single notification as read
+        const markReadButtons = document.querySelectorAll('.mark-read-btn');
+        markReadButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const notificationCard = this.closest('.notification-card');
+                const notificationId = notificationCard.dataset.id;
+                
+                // Send AJAX request to mark as read
+                fetch('/notifications/mark_read', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': csrfToken
+                    },
+                    body: JSON.stringify({notification_id: notificationId})
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        notificationCard.classList.remove('unread');
+                    }
+                });
+            });
+        });
+        
+        // Mark all notifications as read
+        const markAllReadButton = document.getElementById('mark-all-read');
+        if (markAllReadButton) {
+            markAllReadButton.addEventListener('click', function() {
+                // Send AJAX request to mark all as read
+                fetch('/notifications/mark_all_read', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': csrfToken
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Remove unread class from all notifications
+                        document.querySelectorAll('.notification-card.unread').forEach(card => {
+                            card.classList.remove('unread');
+                        });
+                    }
+                });
+            });
+        }
+        
+        // Unsubscribe from resource
+        const unsubscribeButtons = document.querySelectorAll('.unsubscribe-btn');
+        unsubscribeButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const subscriptionId = this.dataset.id;
+                if (confirm('Are you sure you want to unsubscribe from this resource?')) {
+                    // Send AJAX request to unsubscribe
+                    fetch('/subscriptions/unsubscribe', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRFToken': csrfToken
+                        },
+                        body: JSON.stringify({subscription_id: subscriptionId})
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            // Remove subscription card from UI
+                            const subscriptionCard = document.querySelector(`.subscription-card[data-id="${subscriptionId}"]`);
+                            if (subscriptionCard) {
+                                subscriptionCard.remove();
+                            }
+                            
+                            // Show empty state if no subscriptions left
+                            const subscriptionsList = document.querySelector('.subscriptions-list');
+                            if (subscriptionsList.querySelectorAll('.subscription-card').length === 0) {
+                                subscriptionsList.innerHTML = `
+                                    <div class="empty-state">
+                                        <p>You are not subscribed to any resources.</p>
+                                        <p>Visit a resource page and click 'Subscribe' to receive updates.</p>
+                                    </div>
+                                `;
+                            }
+                        }
+                    });
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

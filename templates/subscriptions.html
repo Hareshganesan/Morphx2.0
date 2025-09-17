@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}Subscriptions | MorphX{% endblock %}
+
+{% block content %}
+<div class="subscriptions-container">
+    <h1>Resource Subscriptions</h1>
+
+    {% if subscriptions %}
+        <div class="subscriptions-grid">
+            {% for subscription in subscriptions %}
+                <div class="subscription-card" data-id="{{ subscription.id }}">
+                    <div class="subscription-header">
+                        <h3>{{ subscription.resource_name }}</h3>
+                        <span class="subscription-date">Subscribed on {{ subscription.created_at }}</span>
+                    </div>
+                    <div class="subscription-content">
+                        <p>
+                            <strong>Last Updated:</strong> {{ subscription.last_updated or 'No updates yet' }}
+                        </p>
+                        {% if subscription.latest_status %}
+                            <div class="status-info">
+                                <p><strong>Latest Status:</strong> {{ subscription.latest_status }}</p>
+                                <p><strong>Crowd Level:</strong> {{ subscription.crowd_level }}</p>
+                                <p><strong>Chips Available:</strong> {{ subscription.chips_available }}</p>
+                                <p><strong>Queue Length:</strong> {{ subscription.queue_length }}</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="subscription-actions">
+                        <a href="{{ url_for('index') }}#resource-{{ subscription.resource_id }}" class="btn btn-primary">View Resource</a>
+                        <button class="btn btn-danger unsubscribe-btn" data-id="{{ subscription.id }}" data-resource-name="{{ subscription.resource_name }}">Unsubscribe</button>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p>You haven't subscribed to any resources yet.</p>
+            <p>Go to the <a href="{{ url_for('index') }}">home page</a> and subscribe to resources to get updates.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Unsubscribe functionality
+        const unsubscribeButtons = document.querySelectorAll('.unsubscribe-btn');
+        unsubscribeButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const subscriptionId = this.dataset.id;
+                const resourceName = this.dataset.resourceName;
+                
+                if (confirm(`Are you sure you want to unsubscribe from ${resourceName}?`)) {
+                    // Send AJAX request to unsubscribe
+                    fetch('/subscriptions/unsubscribe', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRFToken': csrfToken
+                        },
+                        body: JSON.stringify({
+                            subscription_id: subscriptionId
+                        })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            // Remove the subscription card from the UI
+                            const card = document.querySelector(`.subscription-card[data-id="${subscriptionId}"]`);
+                            if (card) {
+                                card.remove();
+                            }
+                            
+                            // Show toast notification
+                            showToast(`Unsubscribed from ${resourceName}`, 'success');
+                            
+                            // If no more subscriptions, show empty state
+                            if (document.querySelectorAll('.subscription-card').length === 0) {
+                                document.querySelector('.subscriptions-grid').innerHTML = `
+                                    <div class="empty-state">
+                                        <p>You haven't subscribed to any resources yet.</p>
+                                        <p>Go to the <a href="{{ url_for('index') }}">home page</a> and subscribe to resources to get updates.</p>
+                                    </div>
+                                `;
+                            }
+                        } else {
+                            showToast(data.error || 'Failed to unsubscribe. Please try again.', 'error');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        showToast('An error occurred. Please try again.', 'error');
+                    });
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

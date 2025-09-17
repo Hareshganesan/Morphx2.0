@@ -1,0 +1,471 @@
+/* Modern Toast Notifications
+-------------------------------------------------- */
+/* 
+   Modern toast notification system for the MorphX campus monitoring app
+   Provides stylish notifications with different styles and animation effects
+*/
+
+:root {
+    --toast-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --toast-bg-info: #4895ef;
+    --toast-bg-success: #2ecc71;
+    --toast-bg-warning: #f8961e;
+    --toast-bg-error: #f72585;
+    --toast-bg-default: #2b2d42;
+    --toast-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    --toast-border-radius: 8px;
+    --toast-z-index: 9999;
+}
+
+/* Toast container */
+.toast-container {
+    position: fixed;
+    max-width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+    z-index: var(--toast-z-index);
+    transition: all 0.2s ease;
+}
+
+/* Positioning classes */
+.toast-container.top-right {
+    top: 0;
+    right: 0;
+}
+
+.toast-container.top-left {
+    top: 0;
+    left: 0;
+}
+
+.toast-container.top-center {
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.toast-container.bottom-right {
+    bottom: 0;
+    right: 0;
+}
+
+.toast-container.bottom-left {
+    bottom: 0;
+    left: 0;
+}
+
+.toast-container.bottom-center {
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Toast message */
+.toast {
+    position: relative;
+    max-width: 350px;
+    width: 100%;
+    padding: 16px;
+    border-radius: var(--toast-border-radius);
+    box-shadow: var(--toast-shadow);
+    display: flex;
+    align-items: flex-start;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    margin: 0;
+    opacity: 0;
+    transform: translateY(20px);
+    background-color: var(--toast-bg-default);
+    color: white;
+    font-family: var(--toast-font);
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Toast types */
+.toast.info {
+    background-color: var(--toast-bg-info);
+}
+
+.toast.success {
+    background-color: var(--toast-bg-success);
+}
+
+.toast.warning {
+    background-color: var(--toast-bg-warning);
+}
+
+.toast.error {
+    background-color: var(--toast-bg-error);
+}
+
+/* Toast progress bar */
+.toast-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.toast-progress:after {
+    content: '';
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    left: 0;
+    background-color: rgba(255, 255, 255, 0.5);
+    animation: toast-progress linear forwards;
+}
+
+@keyframes toast-progress {
+    from { width: 100%; }
+    to { width: 0%; }
+}
+
+/* Toast icon */
+.toast-icon {
+    flex-shrink: 0;
+    margin-right: 12px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.toast-icon i {
+    font-size: 20px;
+}
+
+/* Toast content */
+.toast-content {
+    flex: 1;
+    max-width: calc(100% - 54px); /* 24px icon + 12px margin + 18px close button */
+}
+
+.toast-title {
+    font-weight: 600;
+    font-size: 16px;
+    margin: 0 0 5px 0;
+    line-height: 1.2;
+}
+
+.toast-message {
+    font-size: 14px;
+    line-height: 1.4;
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* Toast close button */
+.toast-close {
+    flex-shrink: 0;
+    margin-left: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.7);
+    padding: 0;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.toast-close:hover {
+    color: white;
+}
+
+.toast-close i {
+    font-size: 14px;
+}
+
+/* Toast variants */
+.toast.toast-outline {
+    background-color: white;
+    color: #2b2d42;
+    border-left: 4px solid var(--toast-bg-default);
+}
+
+.toast.toast-outline.info {
+    border-left-color: var(--toast-bg-info);
+}
+
+.toast.toast-outline.success {
+    border-left-color: var(--toast-bg-success);
+}
+
+.toast.toast-outline.warning {
+    border-left-color: var(--toast-bg-warning);
+}
+
+.toast.toast-outline.error {
+    border-left-color: var(--toast-bg-error);
+}
+
+.toast.toast-outline .toast-close {
+    color: rgba(0, 0, 0, 0.4);
+}
+
+.toast.toast-outline .toast-close:hover {
+    color: rgba(0, 0, 0, 0.7);
+}
+
+/* Toast with icon background */
+.toast.toast-icon-bg .toast-icon {
+    width: 32px;
+    height: 32px;
+    margin-right: 15px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Toast animations */
+.toast.fade-in {
+    animation: toast-fade-in 0.3s ease forwards;
+}
+
+.toast.slide-in-right {
+    animation: toast-slide-in-right 0.3s ease forwards;
+}
+
+.toast.slide-in-left {
+    animation: toast-slide-in-left 0.3s ease forwards;
+}
+
+.toast.slide-in-up {
+    animation: toast-slide-in-up 0.3s ease forwards;
+}
+
+.toast.slide-in-down {
+    animation: toast-slide-in-down 0.3s ease forwards;
+}
+
+.toast.bounce-in {
+    animation: toast-bounce-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes toast-fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes toast-slide-in-right {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes toast-slide-in-left {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes toast-slide-in-up {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes toast-slide-in-down {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes toast-bounce-in {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Toast with custom shapes */
+.toast.toast-rounded {
+    border-radius: 30px;
+}
+
+.toast.toast-pill {
+    border-radius: 50px;
+}
+
+/* Toast with custom effects */
+.toast.toast-shadow-glow {
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2), 0 0 5px rgba(var(--toast-glow-color, 72, 149, 239), 0.6);
+}
+
+.toast.toast-shadow-glow.info {
+    --toast-glow-color: 72, 149, 239;
+}
+
+.toast.toast-shadow-glow.success {
+    --toast-glow-color: 46, 204, 113;
+}
+
+.toast.toast-shadow-glow.warning {
+    --toast-glow-color: 248, 150, 30;
+}
+
+.toast.toast-shadow-glow.error {
+    --toast-glow-color: 247, 37, 133;
+}
+
+/* Toast on dark background */
+.toast.toast-dark {
+    background-color: rgba(30, 30, 30, 0.9);
+    backdrop-filter: blur(10px);
+    color: white;
+}
+
+.toast.toast-dark.info .toast-icon {
+    color: var(--toast-bg-info);
+}
+
+.toast.toast-dark.success .toast-icon {
+    color: var(--toast-bg-success);
+}
+
+.toast.toast-dark.warning .toast-icon {
+    color: var(--toast-bg-warning);
+}
+
+.toast.toast-dark.error .toast-icon {
+    color: var(--toast-bg-error);
+}
+
+/* Toast on light background with blur */
+.toast.toast-light {
+    background-color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    color: #2b2d42;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.toast.toast-light.info .toast-icon {
+    color: var(--toast-bg-info);
+}
+
+.toast.toast-light.success .toast-icon {
+    color: var(--toast-bg-success);
+}
+
+.toast.toast-light.warning .toast-icon {
+    color: var(--toast-bg-warning);
+}
+
+.toast.toast-light.error .toast-icon {
+    color: var(--toast-bg-error);
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .toast-container {
+        width: 100%;
+        padding: 10px;
+    }
+    
+    .toast {
+        max-width: 100%;
+    }
+    
+    .toast-container.top-center,
+    .toast-container.bottom-center {
+        left: 0;
+        transform: none;
+        width: 100%;
+    }
+}
+
+/* Usage examples:
+
+<!-- Basic toast -->
+<div class="toast-container top-right">
+    <div class="toast success show">
+        <div class="toast-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="toast-content">
+            <div class="toast-title">Success!</div>
+            <div class="toast-message">Your changes have been saved successfully.</div>
+        </div>
+        <button class="toast-close">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="toast-progress">
+            <div class="toast-progress-bar"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Outline style toast -->
+<div class="toast toast-outline warning">
+    <div class="toast-icon">
+        <i class="fas fa-exclamation-triangle"></i>
+    </div>
+    <div class="toast-content">
+        <div class="toast-title">Warning</div>
+        <div class="toast-message">Your session will expire in 5 minutes.</div>
+    </div>
+    <button class="toast-close">
+        <i class="fas fa-times"></i>
+    </button>
+</div>
+
+<!-- Dark toast with icon background -->
+<div class="toast toast-dark toast-icon-bg error">
+    <div class="toast-icon">
+        <i class="fas fa-exclamation-circle"></i>
+    </div>
+    <div class="toast-content">
+        <div class="toast-title">Error</div>
+        <div class="toast-message">Connection failed. Please try again later.</div>
+    </div>
+    <button class="toast-close">
+        <i class="fas fa-times"></i>
+    </button>
+</div>
+
+*/

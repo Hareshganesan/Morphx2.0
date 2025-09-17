@@ -1,0 +1,54 @@
+/* High-contrast override for dark mode - RED VERSION */
+
+/* Force all text to be red in dark mode */
+[data-theme="dark"] * {
+    color: #ff3333 !important;
+}
+
+/* Keep buttons and backgrounds dark */
+[data-theme="dark"] button,
+[data-theme="dark"] .btn,
+[data-theme="dark"] .card,
+[data-theme="dark"] .post-card,
+[data-theme="dark"] .modal,
+[data-theme="dark"] .toast,
+[data-theme="dark"] .nav-menu,
+[data-theme="dark"] .main-nav,
+[data-theme="dark"] .site-footer {
+    background-color: #343a40 !important;
+}
+
+/* Force all text inside buttons to be red too */
+[data-theme="dark"] button *,
+[data-theme="dark"] .btn * {
+    color: #ff3333 !important;
+}
+
+/* High-contrast borders */
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea,
+[data-theme="dark"] .card,
+[data-theme="dark"] .post-card,
+[data-theme="dark"] .btn-outline {
+    border: 1px solid #ff3333 !important;
+}
+
+/* Special case for inputs */
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+    color: #ff9999 !important;
+}
+
+/* Special case for header and main content */
+[data-theme="dark"] .main-nav {
+    border-bottom: 2px solid #ff3333 !important;
+}
+
+/* Force all icons to be red too */
+[data-theme="dark"] i,
+[data-theme="dark"] .fas,
+[data-theme="dark"] .far,
+[data-theme="dark"] .fab {
+    color: #ff3333 !important;
+}

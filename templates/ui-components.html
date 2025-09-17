@@ -1,0 +1,760 @@
+{% extends 'base.html' %}
+
+{% block title %}UI Components Demo | MorphX{% endblock %}
+
+{% block content %}
+    <div class="page-header fade-in-section">
+        <h1>UI Component Library</h1>
+        <p class="lead">Explore our comprehensive collection of modern UI components for the MorphX campus monitoring app</p>
+    </div>
+    
+    <div class="component-section fade-in-section">
+        <div class="section-title">
+            <h2>Buttons & Controls</h2>
+            <p>A versatile collection of button styles and interactive controls</p>
+        </div>
+        
+        <div class="card shadow">
+            <div class="card-header">
+                <h3>Standard Buttons</h3>
+            </div>
+            <div class="card-body">
+                <div class="component-demo">
+                    <button class="btn btn-primary">Primary</button>
+                    <button class="btn btn-secondary">Secondary</button>
+                    <button class="btn btn-success">Success</button>
+                    <button class="btn btn-info">Info</button>
+                    <button class="btn btn-warning">Warning</button>
+                    <button class="btn btn-danger">Danger</button>
+                    <button class="btn btn-light">Light</button>
+                    <button class="btn btn-dark">Dark</button>
+                </div>
+                
+                <div class="component-code">
+                    <pre><code>&lt;button class="btn btn-primary"&gt;Primary&lt;/button&gt;
+&lt;button class="btn btn-secondary"&gt;Secondary&lt;/button&gt;
+&lt;button class="btn btn-success"&gt;Success&lt;/button&gt;
+&lt;button class="btn btn-info"&gt;Info&lt;/button&gt;
+&lt;button class="btn btn-warning"&gt;Warning&lt;/button&gt;
+&lt;button class="btn btn-danger"&gt;Danger&lt;/button&gt;
+&lt;button class="btn btn-light"&gt;Light&lt;/button&gt;
+&lt;button class="btn btn-dark"&gt;Dark&lt;/button&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow mt-md">
+            <div class="card-header">
+                <h3>Outline Buttons</h3>
+            </div>
+            <div class="card-body">
+                <div class="component-demo">
+                    <button class="btn btn-outline btn-primary">Primary</button>
+                    <button class="btn btn-outline btn-secondary">Secondary</button>
+                    <button class="btn btn-outline btn-success">Success</button>
+                    <button class="btn btn-outline btn-info">Info</button>
+                    <button class="btn btn-outline btn-warning">Warning</button>
+                    <button class="btn btn-outline btn-danger">Danger</button>
+                </div>
+                
+                <div class="component-code">
+                    <pre><code>&lt;button class="btn btn-outline btn-primary"&gt;Primary&lt;/button&gt;
+&lt;button class="btn btn-outline btn-secondary"&gt;Secondary&lt;/button&gt;
+&lt;button class="btn btn-outline btn-success"&gt;Success&lt;/button&gt;
+&lt;button class="btn btn-outline btn-info"&gt;Info&lt;/button&gt;
+&lt;button class="btn btn-outline btn-warning"&gt;Warning&lt;/button&gt;
+&lt;button class="btn btn-outline btn-danger"&gt;Danger&lt;/button&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow mt-md">
+            <div class="card-header">
+                <h3>Button Sizes</h3>
+            </div>
+            <div class="card-body">
+                <div class="component-demo">
+                    <button class="btn btn-primary btn-lg">Large Button</button>
+                    <button class="btn btn-primary">Default Button</button>
+                    <button class="btn btn-primary btn-sm">Small Button</button>
+                    <button class="btn btn-primary btn-xs">Extra Small</button>
+                </div>
+                
+                <div class="component-code">
+                    <pre><code>&lt;button class="btn btn-primary btn-lg"&gt;Large Button&lt;/button&gt;
+&lt;button class="btn btn-primary"&gt;Default Button&lt;/button&gt;
+&lt;button class="btn btn-primary btn-sm"&gt;Small Button&lt;/button&gt;
+&lt;button class="btn btn-primary btn-xs"&gt;Extra Small&lt;/button&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow mt-md">
+            <div class="card-header">
+                <h3>Button Shapes & Effects</h3>
+            </div>
+            <div class="card-body">
+                <div class="component-demo">
+                    <button class="btn btn-primary btn-round">Round</button>
+                    <button class="btn btn-success btn-pill">Pill Shape</button>
+                    <button class="btn btn-info btn-ripple">Ripple Effect</button>
+                    <button class="btn btn-warning btn-animated">Animated <i class="fas fa-arrow-right"></i></button>
+                    <button class="btn btn-danger btn-pulse">Pulse Effect</button>
+                    <button class="btn btn-dark btn-shadow">Shadow Effect</button>
+                </div>
+                
+                <div class="component-code">
+                    <pre><code>&lt;button class="btn btn-primary btn-round"&gt;Round&lt;/button&gt;
+&lt;button class="btn btn-success btn-pill"&gt;Pill Shape&lt;/button&gt;
+&lt;button class="btn btn-info btn-ripple"&gt;Ripple Effect&lt;/button&gt;
+&lt;button class="btn btn-warning btn-animated"&gt;Animated &lt;i class="fas fa-arrow-right"&gt;&lt;/i&gt;&lt;/button&gt;
+&lt;button class="btn btn-danger btn-pulse"&gt;Pulse Effect&lt;/button&gt;
+&lt;button class="btn btn-dark btn-shadow"&gt;Shadow Effect&lt;/button&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow mt-md">
+            <div class="card-header">
+                <h3>Button with Icons</h3>
+            </div>
+            <div class="card-body">
+                <div class="component-demo">
+                    <button class="btn btn-primary"><i class="fas fa-save"></i> Save</button>
+                    <button class="btn btn-success"><i class="fas fa-check"></i> Confirm</button>
+                    <button class="btn btn-info"><i class="fas fa-info-circle"></i> Info</button>
+                    <button class="btn btn-warning"><i class="fas fa-exclamation-triangle"></i> Warning</button>
+                    <button class="btn btn-danger"><i class="fas fa-trash"></i> Delete</button>
+                </div>
+                
+                <div class="component-code">
+                    <pre><code>&lt;button class="btn btn-primary"&gt;&lt;i class="fas fa-save"&gt;&lt;/i&gt; Save&lt;/button&gt;
+&lt;button class="btn btn-success"&gt;&lt;i class="fas fa-check"&gt;&lt;/i&gt; Confirm&lt;/button&gt;
+&lt;button class="btn btn-info"&gt;&lt;i class="fas fa-info-circle"&gt;&lt;/i&gt; Info&lt;/button&gt;
+&lt;button class="btn btn-warning"&gt;&lt;i class="fas fa-exclamation-triangle"&gt;&lt;/i&gt; Warning&lt;/button&gt;
+&lt;button class="btn btn-danger"&gt;&lt;i class="fas fa-trash"&gt;&lt;/i&gt; Delete&lt;/button&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow mt-md">
+            <div class="card-header">
+                <h3>Loading Buttons</h3>
+            </div>
+            <div class="card-body">
+                <div class="component-demo">
+                    <button class="btn btn-primary btn-loading">Loading Button</button>
+                    <button class="btn btn-outline btn-primary btn-loading">Loading Outline</button>
+                    <button id="toggleLoadingBtn" class="btn btn-success">Toggle Loading</button>
+                </div>
+                
+                <div class="component-code">
+                    <pre><code>&lt;button class="btn btn-primary btn-loading"&gt;Loading Button&lt;/button&gt;
+&lt;button class="btn btn-outline btn-primary btn-loading"&gt;Loading Outline&lt;/button&gt;
+&lt;button id="toggleLoadingBtn" class="btn btn-success"&gt;Toggle Loading&lt;/button&gt;
+
+&lt;script&gt;
+document.getElementById('toggleLoadingBtn').addEventListener('click', function() {
+    this.classList.toggle('btn-loading');
+});
+&lt;/script&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="component-section fade-in-section">
+        <div class="section-title">
+            <h2>Loading Animations</h2>
+            <p>Visual indicators for loading states and asynchronous operations</p>
+        </div>
+        
+        <div class="card shadow">
+            <div class="card-header">
+                <h3>Spinner Types</h3>
+            </div>
+            <div class="card-body">
+                <div class="component-demo">
+                    <div class="spinner spinner-border spinner-md spinner-primary"></div>
+                    <div class="spinner spinner-grow spinner-md spinner-success"></div>
+                    <div class="spinner spinner-dash spinner-md spinner-info"></div>
+                    <div class="spinner-dots spinner-md spinner-warning">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <div class="spinner-wave spinner-md spinner-danger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+                
+                <div class="component-code">
+                    <pre><code>&lt;div class="spinner spinner-border spinner-md spinner-primary"&gt;&lt;/div&gt;
+&lt;div class="spinner spinner-grow spinner-md spinner-success"&gt;&lt;/div&gt;
+&lt;div class="spinner spinner-dash spinner-md spinner-info"&gt;&lt;/div&gt;
+&lt;div class="spinner-dots spinner-md spinner-warning"&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class="spinner-wave spinner-md spinner-danger"&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow mt-md">
+            <div class="card-header">
+                <h3>Spinner Sizes</h3>
+            </div>
+            <div class="card-body">
+                <div class="component-demo">
+                    <div class="spinner spinner-border spinner-sm spinner-primary"></div>
+                    <div class="spinner spinner-border spinner-md spinner-primary"></div>
+                    <div class="spinner spinner-border spinner-lg spinner-primary"></div>
+                </div>
+                
+                <div class="component-code">
+                    <pre><code>&lt;div class="spinner spinner-border spinner-sm spinner-primary"&gt;&lt;/div&gt;
+&lt;div class="spinner spinner-border spinner-md spinner-primary"&gt;&lt;/div&gt;
+&lt;div class="spinner spinner-border spinner-lg spinner-primary"&gt;&lt;/div&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow mt-md">
+            <div class="card-header">
+                <h3>Progress Bar</h3>
+            </div>
+            <div class="card-body">
+                <div class="component-demo">
+                    <div class="loading-progress"></div>
+                </div>
+                
+                <div class="component-code">
+                    <pre><code>&lt;div class="loading-progress"&gt;&lt;/div&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow mt-md">
+            <div class="card-header">
+                <h3>Skeleton Loading</h3>
+            </div>
+            <div class="card-body">
+                <div class="component-demo">
+                    <div class="skeleton skeleton-circle"></div>
+                    <div class="skeleton" style="width: 100%;"></div>
+                    <div class="skeleton" style="width: 80%;"></div>
+                    <div class="skeleton" style="width: 60%;"></div>
+                </div>
+                
+                <div class="component-code">
+                    <pre><code>&lt;div class="skeleton skeleton-circle"&gt;&lt;/div&gt;
+&lt;div class="skeleton" style="width: 100%;"&gt;&lt;/div&gt;
+&lt;div class="skeleton" style="width: 80%;"&gt;&lt;/div&gt;
+&lt;div class="skeleton" style="width: 60%;"&gt;&lt;/div&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow mt-md">
+            <div class="card-header">
+                <h3>Loading Overlay</h3>
+                <button id="demoOverlayBtn" class="btn btn-sm btn-primary">Show Demo</button>
+            </div>
+            <div class="card-body">
+                <div class="component-code">
+                    <pre><code>&lt;div class="loading-overlay active"&gt;
+    &lt;div class="spinner spinner-border spinner-lg spinner-primary"&gt;&lt;/div&gt;
+    &lt;div class="loading-text"&gt;Loading data...&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="component-section fade-in-section">
+        <div class="section-title">
+            <h2>Toast Notifications</h2>
+            <p>Stylish notification system with various styles and animations</p>
+        </div>
+        
+        <div class="card shadow">
+            <div class="card-header">
+                <h3>Basic Toasts</h3>
+            </div>
+            <div class="card-body">
+                <div class="component-demo">
+                    <button class="btn btn-success" onclick="morphxToast.success('Operation completed successfully')">Success Toast</button>
+                    <button class="btn btn-info" onclick="morphxToast.info('You have new messages')">Info Toast</button>
+                    <button class="btn btn-warning" onclick="morphxToast.warning('Your session will expire soon')">Warning Toast</button>
+                    <button class="btn btn-danger" onclick="morphxToast.error('An error occurred')">Error Toast</button>
+                </div>
+                
+                <div class="component-code">
+                    <pre><code>// Basic usage
+morphxToast.success('Operation completed successfully');
+morphxToast.info('You have new messages');
+morphxToast.warning('Your session will expire soon');
+morphxToast.error('An error occurred');</code></pre>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow mt-md">
+            <div class="card-header">
+                <h3>Advanced Toasts</h3>
+            </div>
+            <div class="card-body">
+                <div class="component-demo">
+                    <button class="btn btn-primary" onclick="demoAdvancedToast('default')">Default Style</button>
+                    <button class="btn btn-primary" onclick="demoAdvancedToast('outline')">Outline Style</button>
+                    <button class="btn btn-primary" onclick="demoAdvancedToast('icon-bg')">Icon Background</button>
+                    <button class="btn btn-primary" onclick="demoAdvancedToast('dark')">Dark Theme</button>
+                    <button class="btn btn-primary" onclick="demoAdvancedToast('light')">Light Theme</button>
+                </div>
+                
+                <div class="component-code">
+                    <pre><code>// Advanced toast with full configuration
+morphxToast.custom({
+    type: "success", 
+    title: "Success!",
+    message: "Operation completed successfully",
+    position: "top-right",
+    duration: 5000,
+    theme: "outline", // default, outline, icon-bg, dark, light
+    animation: "slide-in-right", // fade-in, slide-in-right, slide-in-left, bounce-in
+    showProgress: true,
+    showCloseButton: true,
+    onClick: () => { console.log("Toast clicked"); }
+});</code></pre>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow mt-md">
+            <div class="card-header">
+                <h3>Toast Animations</h3>
+            </div>
+            <div class="card-body">
+                <div class="component-demo">
+                    <button class="btn btn-info" onclick="demoToastAnimation('fade-in')">Fade In</button>
+                    <button class="btn btn-info" onclick="demoToastAnimation('slide-in-right')">Slide Right</button>
+                    <button class="btn btn-info" onclick="demoToastAnimation('slide-in-left')">Slide Left</button>
+                    <button class="btn btn-info" onclick="demoToastAnimation('slide-in-up')">Slide Up</button>
+                    <button class="btn btn-info" onclick="demoToastAnimation('slide-in-down')">Slide Down</button>
+                    <button class="btn btn-info" onclick="demoToastAnimation('bounce-in')">Bounce</button>
+                </div>
+                
+                <div class="component-code">
+                    <pre><code>// Set animation type
+morphxToast.info({
+    message: "Toast with animation",
+    animation: "bounce-in" // fade-in, slide-in-right, slide-in-left, slide-in-up, slide-in-down, bounce-in
+});</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="component-section fade-in-section">
+        <div class="section-title">
+            <h2>Data Visualization</h2>
+            <p>Components for displaying statistics and data</p>
+        </div>
+        
+        <div class="card shadow">
+            <div class="card-header">
+                <h3>Stat Cards</h3>
+            </div>
+            <div class="card-body">
+                <div class="component-demo">
+                    <div class="grid grid-4 md-grid-2 sm-grid-1 gap-md">
+                        <div class="stat-card stat-card-primary">
+                            <div class="stat-card-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-card-content">
+                                <div class="stat-card-value">2,345</div>
+                                <div class="stat-card-label">Users</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card stat-card-success">
+                            <div class="stat-card-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="stat-card-content">
+                                <div class="stat-card-value">87%</div>
+                                <div class="stat-card-label">Accuracy</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card stat-card-warning">
+                            <div class="stat-card-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-card-content">
+                                <div class="stat-card-value">12:45</div>
+                                <div class="stat-card-label">Avg. Time</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card stat-card-danger">
+                            <div class="stat-card-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="stat-card-content">
+                                <div class="stat-card-value">5</div>
+                                <div class="stat-card-label">Alerts</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="component-code">
+                    <pre><code>&lt;div class="stat-card stat-card-primary"&gt;
+    &lt;div class="stat-card-icon"&gt;
+        &lt;i class="fas fa-users"&gt;&lt;/i&gt;
+    &lt;/div&gt;
+    &lt;div class="stat-card-content"&gt;
+        &lt;div class="stat-card-value"&gt;2,345&lt;/div&gt;
+        &lt;div class="stat-card-label"&gt;Users&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow mt-md">
+            <div class="card-header">
+                <h3>Progress Bars</h3>
+            </div>
+            <div class="card-body">
+                <div class="component-demo">
+                    <div class="progress-container">
+                        <div class="progress-label">Basic Progress (75%)</div>
+                        <div class="progress">
+                            <div class="progress-bar" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <div class="progress-label">Success Progress (60%)</div>
+                        <div class="progress">
+                            <div class="progress-bar progress-bar-success" style="width: 60%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <div class="progress-label">Warning Progress (45%)</div>
+                        <div class="progress">
+                            <div class="progress-bar progress-bar-warning" style="width: 45%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <div class="progress-label">Danger Progress (90%)</div>
+                        <div class="progress">
+                            <div class="progress-bar progress-bar-danger" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <div class="progress-label">Striped Progress (50%)</div>
+                        <div class="progress">
+                            <div class="progress-bar progress-bar-striped" style="width: 50%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <div class="progress-label">Animated Progress (65%)</div>
+                        <div class="progress">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 65%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="component-code">
+                    <pre><code>&lt;div class="progress-container"&gt;
+    &lt;div class="progress-label"&gt;Basic Progress (75%)&lt;/div&gt;
+    &lt;div class="progress"&gt;
+        &lt;div class="progress-bar" style="width: 75%"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="progress-container"&gt;
+    &lt;div class="progress-label"&gt;Success Progress (60%)&lt;/div&gt;
+    &lt;div class="progress"&gt;
+        &lt;div class="progress-bar progress-bar-success" style="width: 60%"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow mt-md">
+            <div class="card-header">
+                <h3>Chart Containers</h3>
+            </div>
+            <div class="card-body">
+                <div class="component-demo">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h4>Monthly Statistics</h4>
+                            <div class="chart-actions">
+                                <button class="btn btn-sm btn-outline btn-primary">Daily</button>
+                                <button class="btn btn-sm btn-primary">Monthly</button>
+                                <button class="btn btn-sm btn-outline btn-primary">Yearly</button>
+                            </div>
+                        </div>
+                        <div class="chart-body">
+                            <div class="chart-placeholder">
+                                <i class="fas fa-chart-bar"></i>
+                                <p>Chart Placeholder</p>
+                                <p class="chart-help-text">For actual charts, integrate with Chart.js or other libraries</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="component-code">
+                    <pre><code>&lt;div class="chart-container"&gt;
+    &lt;div class="chart-header"&gt;
+        &lt;h4&gt;Monthly Statistics&lt;/h4&gt;
+        &lt;div class="chart-actions"&gt;
+            &lt;button class="btn btn-sm btn-outline btn-primary"&gt;Daily&lt;/button&gt;
+            &lt;button class="btn btn-sm btn-primary"&gt;Monthly&lt;/button&gt;
+            &lt;button class="btn btn-sm btn-outline btn-primary"&gt;Yearly&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="chart-body"&gt;
+        &lt;!-- Insert chart here --&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="component-section fade-in-section">
+        <div class="section-title">
+            <h2>Data Tables</h2>
+            <p>Interactive tables for data presentation</p>
+        </div>
+        
+        <div class="card shadow">
+            <div class="card-header">
+                <h3>Basic Data Table</h3>
+            </div>
+            <div class="card-body">
+                <div class="component-demo">
+                    <div class="data-table-container">
+                        <div class="data-table-header">
+                            <div class="data-table-search">
+                                <input type="text" placeholder="Search..." class="data-table-search-input">
+                            </div>
+                            <div class="data-table-actions">
+                                <button class="btn btn-sm btn-outline btn-primary"><i class="fas fa-download"></i> Export</button>
+                                <button class="btn btn-sm btn-outline btn-primary"><i class="fas fa-filter"></i> Filter</button>
+                            </div>
+                        </div>
+                        
+                        <div class="data-table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th class="sortable">ID <i class="fas fa-sort"></i></th>
+                                        <th class="sortable">Name <i class="fas fa-sort"></i></th>
+                                        <th class="sortable">Status <i class="fas fa-sort"></i></th>
+                                        <th class="sortable">Date <i class="fas fa-sort"></i></th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>Student Union</td>
+                                        <td><span class="status-badge status-active">Active</span></td>
+                                        <td>2023-10-15</td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn-icon btn-icon-sm btn-icon-primary"><i class="fas fa-eye"></i></button>
+                                                <button class="btn-icon btn-icon-sm btn-icon-info"><i class="fas fa-edit"></i></button>
+                                                <button class="btn-icon btn-icon-sm btn-icon-danger"><i class="fas fa-trash"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>Campus Dining</td>
+                                        <td><span class="status-badge status-inactive">Inactive</span></td>
+                                        <td>2023-10-12</td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn-icon btn-icon-sm btn-icon-primary"><i class="fas fa-eye"></i></button>
+                                                <button class="btn-icon btn-icon-sm btn-icon-info"><i class="fas fa-edit"></i></button>
+                                                <button class="btn-icon btn-icon-sm btn-icon-danger"><i class="fas fa-trash"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>Library</td>
+                                        <td><span class="status-badge status-pending">Pending</span></td>
+                                        <td>2023-10-10</td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn-icon btn-icon-sm btn-icon-primary"><i class="fas fa-eye"></i></button>
+                                                <button class="btn-icon btn-icon-sm btn-icon-info"><i class="fas fa-edit"></i></button>
+                                                <button class="btn-icon btn-icon-sm btn-icon-danger"><i class="fas fa-trash"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="data-table-footer">
+                            <div class="data-table-info">Showing 1 to 3 of 3 entries</div>
+                            <div class="data-table-pagination">
+                                <button class="pagination-btn pagination-prev disabled"><i class="fas fa-chevron-left"></i></button>
+                                <button class="pagination-btn pagination-page active">1</button>
+                                <button class="pagination-btn pagination-next disabled"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="component-code">
+                    <pre><code>&lt;div class="data-table-container"&gt;
+    &lt;div class="data-table-header"&gt;
+        &lt;div class="data-table-search"&gt;
+            &lt;input type="text" placeholder="Search..." class="data-table-search-input"&gt;
+        &lt;/div&gt;
+        &lt;div class="data-table-actions"&gt;
+            &lt;button class="btn btn-sm btn-outline btn-primary"&gt;&lt;i class="fas fa-download"&gt;&lt;/i&gt; Export&lt;/button&gt;
+            &lt;button class="btn btn-sm btn-outline btn-primary"&gt;&lt;i class="fas fa-filter"&gt;&lt;/i&gt; Filter&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="data-table-responsive"&gt;
+        &lt;table class="data-table"&gt;
+            &lt;thead&gt;
+                &lt;tr&gt;
+                    &lt;th class="sortable"&gt;ID &lt;i class="fas fa-sort"&gt;&lt;/i&gt;&lt;/th&gt;
+                    &lt;th class="sortable"&gt;Name &lt;i class="fas fa-sort"&gt;&lt;/i&gt;&lt;/th&gt;
+                    &lt;th class="sortable"&gt;Status &lt;i class="fas fa-sort"&gt;&lt;/i&gt;&lt;/th&gt;
+                    &lt;th class="sortable"&gt;Date &lt;i class="fas fa-sort"&gt;&lt;/i&gt;&lt;/th&gt;
+                    &lt;th&gt;Actions&lt;/th&gt;
+                &lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+                &lt;tr&gt;
+                    &lt;td&gt;1&lt;/td&gt;
+                    &lt;td&gt;Student Union&lt;/td&gt;
+                    &lt;td&gt;&lt;span class="status-badge status-active"&gt;Active&lt;/span&gt;&lt;/td&gt;
+                    &lt;td&gt;2023-10-15&lt;/td&gt;
+                    &lt;td&gt;
+                        &lt;div class="table-actions"&gt;
+                            &lt;button class="btn-icon btn-icon-sm btn-icon-primary"&gt;&lt;i class="fas fa-eye"&gt;&lt;/i&gt;&lt;/button&gt;
+                            &lt;button class="btn-icon btn-icon-sm btn-icon-info"&gt;&lt;i class="fas fa-edit"&gt;&lt;/i&gt;&lt;/button&gt;
+                            &lt;button class="btn-icon btn-icon-sm btn-icon-danger"&gt;&lt;i class="fas fa-trash"&gt;&lt;/i&gt;&lt;/button&gt;
+                        &lt;/div&gt;
+                    &lt;/td&gt;
+                &lt;/tr&gt;
+            &lt;/tbody&gt;
+        &lt;/table&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="data-table-footer"&gt;
+        &lt;div class="data-table-info"&gt;Showing 1 to 3 of 3 entries&lt;/div&gt;
+        &lt;div class="data-table-pagination"&gt;
+            &lt;button class="pagination-btn pagination-prev disabled"&gt;&lt;i class="fas fa-chevron-left"&gt;&lt;/i&gt;&lt;/button&gt;
+            &lt;button class="pagination-btn pagination-page active"&gt;1&lt;/button&gt;
+            &lt;button class="pagination-btn pagination-next disabled"&gt;&lt;i class="fas fa-chevron-right"&gt;&lt;/i&gt;&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Toggle loading button
+        const toggleLoadingBtn = document.getElementById('toggleLoadingBtn');
+        if (toggleLoadingBtn) {
+            toggleLoadingBtn.addEventListener('click', function() {
+                this.classList.toggle('btn-loading');
+            });
+        }
+        
+        // Demo overlay button
+        const demoOverlayBtn = document.getElementById('demoOverlayBtn');
+        if (demoOverlayBtn) {
+            demoOverlayBtn.addEventListener('click', function() {
+                // Create overlay
+                const overlay = document.createElement('div');
+                overlay.className = 'loading-overlay';
+                
+                const spinner = document.createElement('div');
+                spinner.className = 'spinner spinner-border spinner-lg spinner-primary';
+                
+                const loadingText = document.createElement('div');
+                loadingText.className = 'loading-text';
+                loadingText.textContent = 'Loading data...';
+                
+                overlay.appendChild(spinner);
+                overlay.appendChild(loadingText);
+                document.body.appendChild(overlay);
+                
+                // Show the overlay
+                setTimeout(() => {
+                    overlay.classList.add('active');
+                }, 10);
+                
+                // Hide overlay after 3 seconds
+                setTimeout(() => {
+                    overlay.classList.remove('active');
+                    setTimeout(() => {
+                        overlay.remove();
+                    }, 300);
+                }, 3000);
+            });
+        }
+    });
+    
+    // Demo toast with different styles
+    function demoAdvancedToast(theme) {
+        morphxToast.success({
+            title: 'Success!',
+            message: 'Operation completed successfully.',
+            theme: theme,
+            animation: 'slide-in-right'
+        });
+    }
+    
+    // Demo toast with different animations
+    function demoToastAnimation(animation) {
+        morphxToast.info({
+            title: 'Animation Demo',
+            message: `This toast uses the ${animation} animation.`,
+            animation: animation
+        });
+    }
+</script>
+{% endblock %}

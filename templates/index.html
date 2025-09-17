@@ -1,37 +1,626 @@
 {% extends 'base.html' %}
 
-{% block title %}Home{% endblock %}
+{% block title %}Home | MorphX{% endblock %}
 
 {% block content %}
-    <a href="/create_post" class="button">Create Post</a>
-    <div class="feed-container">
-        {% for post in posts %}
-        <div class="post-card">
-            <div class="post-image">
-                <img src="{{ post.image_url }}" alt="Post Image">
+    <div class="page-header" data-scroll="fade-in">
+        <h1 data-scroll="slide-down">Campus Resources</h1>
+        <div class="page-actions" data-scroll="slide-up">
+            {% if session['username'] %}
+                <a href="{{ url_for('create_post') }}" class="btn btn-primary btn-animated">
+                    <i class="fas fa-plus"></i> Add New Resource
+                </a>
+                
+                <button id="demoToastBtn" class="btn btn-outline btn-info ml-sm">
+                    <i class="fas fa-bell"></i> Demo Notifications
+                </button>
+                
+                <button id="demoLoadingBtn" class="btn btn-outline btn-secondary ml-sm">
+                    <i class="fas fa-spinner"></i> Demo Loading
+                </button>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Demo Section for UI Components -->
+    <div class="ui-demo-section" data-scroll="fade-in" id="uiDemoSection" style="display: none;">
+        <div class="section-title" data-scroll="slide-up">
+            <h2>UI Component Library</h2>
+            <p>Explore our modern UI components for a better campus experience</p>
+        </div>
+        
+        <div class="stagger-grid grid grid-3 md-grid-2 sm-grid-1 gap-lg">
+            <!-- Loading Spinners Demo -->
+            <div class="card shadow" data-scroll="slide-up">
+                <div class="card-header">
+                    <h3>Loading Spinners</h3>
+                </div>
+                <div class="card-body">
+                    <div class="loading-container">
+                        <div class="spinner spinner-border spinner-md spinner-primary"></div>
+                        <div class="spinner spinner-grow spinner-md spinner-success ml-md"></div>
+                        <div class="spinner-dots spinner-md spinner-info ml-md">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                    
+                    <div class="loading-container">
+                        <div class="spinner-wave spinner-md spinner-warning">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <div class="spinner spinner-dash spinner-md spinner-danger ml-md"></div>
+                    </div>
+                </div>
             </div>
-            <div class="post-content">
-                <h2 class="post-title">{{ post.title }}</h2>
-                <p class="post-description">{{ post.description }}</p>
-                <div class="post-actions">
-                    <button onclick="upvotePost('{{ post.id }}', this)">
-                        <i class="fa fa-fire"></i> <span class="upvote-count">{{ post.upvotes }}</span>
-                    </button>
+            
+            <!-- Buttons Demo -->
+            <div class="card shadow" data-scroll="slide-up" data-scroll-delay="100">
+                <div class="card-header">
+                    <h3>Button Styles</h3>
                 </div>
-                <div class="post-tags">
-                    <span class="tag">Crowd: {{ post.crowd }}</span>
-                    <span class="tag">Chips: {{ post.chips }}</span>
-                    <span class="tag">Queue: {{ post.queue }}</span>
+                <div class="card-body">
+                    <div class="button-group mb-md">
+                        <button class="btn btn-primary btn-ripple">Primary</button>
+                        <button class="btn btn-success btn-ripple">Success</button>
+                        <button class="btn btn-warning btn-ripple">Warning</button>
+                        <button class="btn btn-danger btn-ripple">Danger</button>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button class="btn btn-outline btn-primary">Outline</button>
+                        <button class="btn btn-outline btn-success">Outline</button>
+                        <button class="btn btn-round btn-info">Round</button>
+                        <button class="btn btn-round btn-outline btn-danger">Round</button>
+                    </div>
                 </div>
-                <form method="post" action="/update_post/{{ post.id }}">
-                    <input type="text" name="description" placeholder="Description" value="{{ post.description }}">
-                    <input type="text" name="crowd" placeholder="Crowd" value="{{ post.crowd }}">
-                    <input type="text" name="chips" placeholder="Chips" value="{{ post.chips }}">
-                    <input type="text" name="queue" placeholder="Queue" value="{{ post.queue }}">
-                    <button type="submit">Update</button>
-                </form>
+            </div>
+            
+            <!-- Stats Demo -->
+            <div class="card shadow" data-scroll="slide-up" data-scroll-delay="200">
+                <div class="card-header">
+                    <h3>Statistics Cards</h3>
+                </div>
+                <div class="card-body">
+                    <div class="stat-cards grid grid-2 gap-sm">
+                        <div class="stat-card stat-card-primary">
+                            <div class="stat-card-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-card-content">
+                                <div class="stat-card-value">2,345</div>
+                                <div class="stat-card-label">Users</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card stat-card-success">
+                            <div class="stat-card-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="stat-card-content">
+                                <div class="stat-card-value">87%</div>
+                                <div class="stat-card-label">Accuracy</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-        {% endfor %}
     </div>
+    
+    <!-- Resource Filter Bar -->
+    <div class="filter-bar" data-scroll="fade-in">
+        <div class="search-box" data-scroll="slide-down">
+            <input type="text" id="resourceSearch" placeholder="Search resources..." class="search-input">
+            <button class="search-btn"><i class="fas fa-search"></i></button>
+        </div>
+        
+        <div class="filter-group" data-scroll="slide-up">
+            <select id="crowdFilter" class="filter-select">
+                <option value="">All Crowds</option>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+            </select>
+            
+            <select id="queueFilter" class="filter-select">
+                <option value="">All Queues</option>
+                <option value="None">None</option>
+                <option value="Short">Short</option>
+                <option value="Medium">Medium</option>
+                <option value="Long">Long</option>
+            </select>
+            
+            <button id="filterReset" class="btn btn-sm btn-outline btn-secondary">
+                <i class="fas fa-undo"></i> Reset
+            </button>
+        </div>
+    </div>
+    
+    <div class="feed-container" id="resourcesContainer">
+        <!-- Skeleton Loader for Resources -->
+        <div id="resourcesSkeletonContainer" data-skeleton-container data-skeleton-auto-load="true" data-skeleton-timeout="1500">
+            <!-- Skeleton Loaders -->
+            <div class="stagger-grid">
+                <div class="skeleton-post-card">
+                    <div class="skeleton-loader skeleton-post-image"></div>
+                    <div class="skeleton-post-content">
+                        <div class="skeleton-loader skeleton-post-title"></div>
+                        <div class="skeleton-loader skeleton-post-description"></div>
+                        <div class="skeleton-loader skeleton-post-description"></div>
+                        <div class="skeleton-loader skeleton-post-description" style="width: 70%;"></div>
+                        
+                        <div class="skeleton-post-meta">
+                            <div class="skeleton-loader skeleton-post-tag"></div>
+                            <div class="skeleton-loader skeleton-post-tag"></div>
+                            <div class="skeleton-loader skeleton-post-tag"></div>
+                        </div>
+                        
+                        <div class="skeleton-post-actions">
+                            <div class="skeleton-loader skeleton-post-button"></div>
+                            <div class="skeleton-loader skeleton-post-button"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skeleton-post-card">
+                    <div class="skeleton-loader skeleton-post-image"></div>
+                    <div class="skeleton-post-content">
+                        <div class="skeleton-loader skeleton-post-title"></div>
+                        <div class="skeleton-loader skeleton-post-description"></div>
+                        <div class="skeleton-loader skeleton-post-description"></div>
+                        <div class="skeleton-loader skeleton-post-description" style="width: 60%;"></div>
+                        
+                        <div class="skeleton-post-meta">
+                            <div class="skeleton-loader skeleton-post-tag"></div>
+                            <div class="skeleton-loader skeleton-post-tag"></div>
+                            <div class="skeleton-loader skeleton-post-tag"></div>
+                        </div>
+                        
+                        <div class="skeleton-post-actions">
+                            <div class="skeleton-loader skeleton-post-button"></div>
+                            <div class="skeleton-loader skeleton-post-button"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skeleton-post-card">
+                    <div class="skeleton-loader skeleton-post-image"></div>
+                    <div class="skeleton-post-content">
+                        <div class="skeleton-loader skeleton-post-title"></div>
+                        <div class="skeleton-loader skeleton-post-description"></div>
+                        <div class="skeleton-loader skeleton-post-description"></div>
+                        <div class="skeleton-loader skeleton-post-description" style="width: 80%;"></div>
+                        
+                        <div class="skeleton-post-meta">
+                            <div class="skeleton-loader skeleton-post-tag"></div>
+                            <div class="skeleton-loader skeleton-post-tag"></div>
+                            <div class="skeleton-loader skeleton-post-tag"></div>
+                        </div>
+                        
+                        <div class="skeleton-post-actions">
+                            <div class="skeleton-loader skeleton-post-button"></div>
+                            <div class="skeleton-loader skeleton-post-button"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Actual Content -->
+            <div data-skeleton-content>
+                {% if posts %}
+                    <div class="stagger-grid">
+                {% for post in posts %}
+                <div class="post-card" id="resource-{{ post.id }}" data-crowd="{{ post.crowd }}" data-queue="{{ post.queue }}">
+                    <div class="post-image">
+                        {% if post.image_url %}
+                            <img data-src="{{ post.image_url }}" alt="{{ post.title }} Image" class="lazy-image">
+                            <div class="image-placeholder">
+                                <div class="spinner spinner-border spinner-md spinner-light"></div>
+                            </div>
+                        {% else %}
+                            <div class="placeholder-image">
+                                <i class="fas fa-image"></i>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="post-content">
+                        <h2 class="post-title">{{ post.title }}</h2>
+                        <p class="post-description">{{ post.description }}</p>
+                        
+                        <div class="post-tags">
+                            <span class="tag crowd-{{ post.crowd|lower }}">
+                                <i class="fas fa-users"></i> Crowd: {{ post.crowd or 'Unknown' }}
+                            </span>
+                            <span class="tag chips-{{ post.chips|lower }}">
+                                <i class="fas fa-microchip"></i> Chips: {{ post.chips or 'Unknown' }}
+                            </span>
+                            <span class="tag queue-{{ post.queue|lower }}">
+                                <i class="fas fa-clock"></i> Queue: {{ post.queue or 'Unknown' }}
+                            </span>
+                        </div>
+                        
+                        <div class="post-actions">
+                            <button onclick="upvotePost('{{ post.id }}', this)" class="btn btn-sm btn-outline btn-primary upvote-btn">
+                                <i class="fas fa-fire"></i> <span class="upvote-count">{{ post.upvotes }}</span>
+                            </button>
+                            <button onclick="toggleUpdateForm('{{ post.id }}')" class="btn btn-sm btn-outline btn-info update-btn">
+                                <i class="fas fa-refresh"></i> Update Status
+                            </button>
+                            {% if session['username'] %}
+                                {% if post.is_subscribed %}
+                                    <button onclick="unsubscribeFromResource('{{ post.id }}', '{{ post.title }}')" class="btn btn-sm btn-outline btn-warning unsubscribe-btn">
+                                        <i class="fas fa-bell-slash"></i> Unsubscribe
+                                    </button>
+                                {% else %}
+                                    <button onclick="subscribeToResource('{{ post.id }}', '{{ post.title }}')" class="btn btn-sm btn-outline btn-success subscribe-btn">
+                                        <i class="fas fa-bell"></i> Subscribe
+                                    </button>
+                                {% endif %}
+                            {% endif %}
+                        </div>
+                        
+                        {% if session['username'] %}
+                            <form method="post" action="{{ url_for('update_post', post_id=post.id) }}" class="update-form" id="update-form-{{ post.id }}" data-loading="true">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                
+                                <div class="form-group">
+                                    <label for="description-{{ post.id }}">Status Message:</label>
+                                    <textarea id="description-{{ post.id }}" name="description" 
+                                              placeholder="Update status message" maxlength="500">{{ post.description }}</textarea>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="crowd-{{ post.id }}">Crowd:</label>
+                                        <select id="crowd-{{ post.id }}" name="crowd">
+                                            <option value="Unknown" {% if post.crowd == 'Unknown' or not post.crowd %}selected{% endif %}>Unknown</option>
+                                            <option value="Low" {% if post.crowd == 'Low' %}selected{% endif %}>Low</option>
+                                            <option value="Medium" {% if post.crowd == 'Medium' %}selected{% endif %}>Medium</option>
+                                            <option value="High" {% if post.crowd == 'High' %}selected{% endif %}>High</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="chips-{{ post.id }}">Chips:</label>
+                                        <select id="chips-{{ post.id }}" name="chips">
+                                            <option value="Unknown" {% if post.chips == 'Unknown' or not post.chips %}selected{% endif %}>Unknown</option>
+                                            <option value="Yes" {% if post.chips == 'Yes' %}selected{% endif %}>Yes</option>
+                                            <option value="No" {% if post.chips == 'No' %}selected{% endif %}>No</option>
+                                            <option value="Limited" {% if post.chips == 'Limited' %}selected{% endif %}>Limited</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="queue-{{ post.id }}">Queue:</label>
+                                        <select id="queue-{{ post.id }}" name="queue">
+                                            <option value="Unknown" {% if post.queue == 'Unknown' or not post.queue %}selected{% endif %}>Unknown</option>
+                                            <option value="None" {% if post.queue == 'None' %}selected{% endif %}>None</option>
+                                            <option value="Short" {% if post.queue == 'Short' %}selected{% endif %}>Short (< 5 min)</option>
+                                            <option value="Medium" {% if post.queue == 'Medium' %}selected{% endif %}>Medium (5-15 min)</option>
+                                            <option value="Long" {% if post.queue == 'Long' %}selected{% endif %}>Long (> 15 min)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">Update</button>
+                                    <button type="button" class="btn btn-outline btn-secondary" onclick="toggleUpdateForm('{{ post.id }}')">Cancel</button>
+                                </div>
+                            </form>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+            </div>
+                {% else %}
+                    <div class="no-posts" data-scroll="fade-in">
+                        <div class="empty-state">
+                            <i class="fas fa-map-marker-alt empty-state-icon"></i>
+                            <h3>No resources available yet</h3>
+                            <p>Be the first to add a campus resource!</p>
+                            {% if session['username'] %}
+                                <a href="{{ url_for('create_post') }}" class="btn btn-primary btn-animated">
+                                    <i class="fas fa-plus"></i> Add the first resource
+                                </a>
+                            {% else %}
+                                <p>Please <a href="{{ url_for('login') }}" class="text-link">login</a> to add resources.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Hide all update forms initially
+        document.querySelectorAll('.update-form').forEach(form => {
+            form.style.display = 'none';
+        });
+        
+        // Demo toast button
+        const demoToastBtn = document.getElementById('demoToastBtn');
+        if (demoToastBtn) {
+            demoToastBtn.addEventListener('click', function() {
+                // Show different toast types
+                morphxToast.success({
+                    title: 'Success!',
+                    message: 'Operation completed successfully.',
+                    position: 'top-right',
+                    animation: 'slide-in-right'
+                });
+                
+                setTimeout(() => {
+                    morphxToast.info({
+                        title: 'Information',
+                        message: 'You have 3 new notifications.',
+                        position: 'top-right',
+                        animation: 'slide-in-right'
+                    });
+                }, 1000);
+                
+                setTimeout(() => {
+                    morphxToast.warning({
+                        title: 'Warning',
+                        message: 'Your session will expire in 5 minutes.',
+                        position: 'top-right',
+                        animation: 'slide-in-right'
+                    });
+                }, 2000);
+                
+                setTimeout(() => {
+                    morphxToast.error({
+                        title: 'Error',
+                        message: 'Could not connect to the server.',
+                        position: 'top-right',
+                        animation: 'slide-in-right'
+                    });
+                }, 3000);
+                
+                // Toggle UI demo section
+                const uiDemoSection = document.getElementById('uiDemoSection');
+                if (uiDemoSection) {
+                    if (uiDemoSection.style.display === 'none') {
+                        uiDemoSection.style.display = 'block';
+                    } else {
+                        uiDemoSection.style.display = 'none';
+                    }
+                }
+            });
+        }
+        
+        // Demo loading button
+        const demoLoadingBtn = document.getElementById('demoLoadingBtn');
+        if (demoLoadingBtn) {
+            demoLoadingBtn.addEventListener('click', function() {
+                // Create full-page loading overlay
+                const overlay = document.createElement('div');
+                overlay.className = 'loading-overlay';
+                
+                const spinner = document.createElement('div');
+                spinner.className = 'spinner spinner-border spinner-lg spinner-primary';
+                
+                const loadingText = document.createElement('div');
+                loadingText.className = 'loading-text';
+                loadingText.textContent = 'Loading resources...';
+                
+                overlay.appendChild(spinner);
+                overlay.appendChild(loadingText);
+                document.body.appendChild(overlay);
+                
+                // Show the overlay
+                setTimeout(() => {
+                    overlay.classList.add('active');
+                }, 10);
+                
+                // Demo the skeleton loaders
+                const resourcesSkeletonContainer = document.getElementById('resourcesSkeletonContainer');
+                if (resourcesSkeletonContainer) {
+                    // Reset the skeleton container to show the skeletons again
+                    resourcesSkeletonContainer.classList.remove('content-loaded');
+                }
+                
+                // Hide overlay after 3 seconds
+                setTimeout(() => {
+                    overlay.classList.remove('active');
+                    setTimeout(() => {
+                        overlay.remove();
+                        
+                        // Show the actual content after the overlay is removed
+                        if (resourcesSkeletonContainer) {
+                            setTimeout(() => {
+                                resourcesSkeletonContainer.classList.add('content-loaded');
+                                morphxToast.success('Resources loaded successfully!');
+                            }, 500);
+                        } else {
+                            morphxToast.success('Resources loaded successfully!');
+                        }
+                    }, 300);
+                }, 3000);
+            });
+        }
+        
+        // Resource filtering
+        const resourceSearch = document.getElementById('resourceSearch');
+        const crowdFilter = document.getElementById('crowdFilter');
+        const queueFilter = document.getElementById('queueFilter');
+        const filterReset = document.getElementById('filterReset');
+        const resourcesContainer = document.getElementById('resourcesContainer');
+        
+        if (resourceSearch && crowdFilter && queueFilter && filterReset && resourcesContainer) {
+            const filterResources = () => {
+                const searchTerm = resourceSearch.value.toLowerCase();
+                const crowdValue = crowdFilter.value;
+                const queueValue = queueFilter.value;
+                
+                const resources = resourcesContainer.querySelectorAll('.post-card');
+                let foundResources = 0;
+                
+                resources.forEach(resource => {
+                    const title = resource.querySelector('.post-title').textContent.toLowerCase();
+                    const description = resource.querySelector('.post-description').textContent.toLowerCase();
+                    const crowd = resource.dataset.crowd;
+                    const queue = resource.dataset.queue;
+                    
+                    const matchesSearch = searchTerm === '' || 
+                                         title.includes(searchTerm) || 
+                                         description.includes(searchTerm);
+                                        
+                    const matchesCrowd = crowdValue === '' || crowd === crowdValue;
+                    const matchesQueue = queueValue === '' || queue === queueValue;
+                    
+                    if (matchesSearch && matchesCrowd && matchesQueue) {
+                        resource.style.display = 'flex';
+                        foundResources++;
+                    } else {
+                        resource.style.display = 'none';
+                    }
+                });
+                
+                // Show empty state if no resources match
+                const noResources = resourcesContainer.querySelector('.no-posts');
+                if (noResources) {
+                    if (foundResources === 0) {
+                        noResources.style.display = 'block';
+                    } else {
+                        noResources.style.display = 'none';
+                    }
+                }
+            };
+            
+            resourceSearch.addEventListener('input', filterResources);
+            crowdFilter.addEventListener('change', filterResources);
+            queueFilter.addEventListener('change', filterResources);
+            
+            filterReset.addEventListener('click', function() {
+                resourceSearch.value = '';
+                crowdFilter.value = '';
+                queueFilter.value = '';
+                filterResources();
+            });
+        }
+        
+        // Initialize lazy loading for images
+        const lazyImages = document.querySelectorAll('.lazy-image');
+        
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        const placeholder = img.nextElementSibling;
+                        
+                        img.src = img.dataset.src;
+                        img.classList.add('loaded');
+                        
+                        img.onload = function() {
+                            if (placeholder) {
+                                placeholder.style.display = 'none';
+                            }
+                        };
+                        
+                        imageObserver.unobserve(img);
+                    }
+                });
+            });
+            
+            lazyImages.forEach(img => {
+                imageObserver.observe(img);
+            });
+        } else {
+            // Fallback for browsers without IntersectionObserver
+            lazyImages.forEach(img => {
+                img.src = img.dataset.src;
+                const placeholder = img.nextElementSibling;
+                if (placeholder) {
+                    placeholder.style.display = 'none';
+                }
+            });
+        }
+    });
+
+    // Show/hide update forms
+    function toggleUpdateForm(postId) {
+        const form = document.getElementById(`update-form-${postId}`);
+        if (form.style.display === 'block') {
+            form.style.display = 'none';
+        } else {
+            // Hide all other forms first
+            document.querySelectorAll('.update-form').forEach(f => {
+                f.style.display = 'none';
+            });
+            form.style.display = 'block';
+        }
+    }
+    
+    // Upvote a post
+    function upvotePost(postId, button) {
+        const upvoteCount = button.querySelector('.upvote-count');
+        
+        // Show loading state
+        button.classList.add('btn-loading');
+        
+        // Simulate API call
+        setTimeout(() => {
+            // Update count
+            const currentCount = parseInt(upvoteCount.textContent);
+            upvoteCount.textContent = currentCount + 1;
+            
+            // Remove loading state
+            button.classList.remove('btn-loading');
+            
+            // Show success toast
+            morphxToast.success('Upvoted successfully!');
+        }, 1000);
+    }
+    
+    // Subscribe to resource
+    function subscribeToResource(resourceId, resourceName) {
+        // Show toast notification
+        morphxToast.success({
+            title: 'Subscribed!',
+            message: `You will now receive updates for ${resourceName}.`,
+            animation: 'bounce-in',
+            theme: 'icon-bg'
+        });
+        
+        // Change button
+        const button = event.target.closest('button');
+        button.innerHTML = '<i class="fas fa-bell-slash"></i> Unsubscribe';
+        button.classList.remove('btn-outline', 'btn-success', 'subscribe-btn');
+        button.classList.add('btn-outline', 'btn-warning', 'unsubscribe-btn');
+        button.onclick = function() {
+            unsubscribeFromResource(resourceId, resourceName);
+        };
+    }
+    
+    // Unsubscribe from resource
+    function unsubscribeFromResource(resourceId, resourceName) {
+        // Show toast notification
+        morphxToast.info({
+            title: 'Unsubscribed',
+            message: `You will no longer receive updates for ${resourceName}.`,
+            animation: 'slide-in-right',
+            theme: 'outline'
+        });
+        
+        // Change button
+        const button = event.target.closest('button');
+        button.innerHTML = '<i class="fas fa-bell"></i> Subscribe';
+        button.classList.remove('btn-outline', 'btn-warning', 'unsubscribe-btn');
+        button.classList.add('btn-outline', 'btn-success', 'subscribe-btn');
+        button.onclick = function() {
+            subscribeToResource(resourceId, resourceName);
+        };
+    }
+</script>
 {% endblock %}

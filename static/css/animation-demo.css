@@ -1,0 +1,104 @@
+/* UI Components Demo - Animation Demo Styles
+-------------------------------------------------- */
+
+/* Animation demo card */
+.animation-demo-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem;
+    background-color: var(--surface-color, #f9fafb);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.animation-demo-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.animation-demo-card h4 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    color: var(--text-color, #333);
+}
+
+.animation-demo-card code {
+    margin-top: 1rem;
+    padding: 0.2rem 0.5rem;
+    background-color: var(--code-bg, #eee);
+    border-radius: 4px;
+    font-size: 0.8rem;
+    color: var(--code-color, #333);
+}
+
+/* Animation demo box */
+.animation-demo-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    background-color: var(--primary-color, #4361ee);
+    color: white;
+    border-radius: 8px;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+.animation-demo-box:hover {
+    background-color: var(--primary-dark, #3a56d4);
+}
+
+/* Progress bars for animation demo */
+.progress {
+    height: 12px;
+    background-color: var(--surface-color, #f1f1f1);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+}
+
+.progress-bar-primary {
+    height: 100%;
+    background-color: var(--primary-color, #4361ee);
+}
+
+.progress-bar-success {
+    height: 100%;
+    background-color: var(--success-color, #2ecc71);
+}
+
+.progress-bar-warning {
+    height: 100%;
+    background-color: var(--warning-color, #f39c12);
+}
+
+.progress-bar-info {
+    height: 100%;
+    background-color: var(--info-color, #3498db);
+}
+
+.progress-bar-danger {
+    height: 100%;
+    background-color: var(--danger-color, #e74c3c);
+}
+
+/* Utility classes for the demo */
+.grid-5 {
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.text-xl {
+    font-size: 2rem;
+}
+
+.text-xxl {
+    font-size: 2.5rem;
+}
+
+.font-bold {
+    font-weight: 700;
+}

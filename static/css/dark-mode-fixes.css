@@ -1,0 +1,95 @@
+/* Quick fix for text visibility in dark mode - RED TEXT VERSION */
+
+/* Fix for navbar text */
+.main-nav {
+    color: var(--text-color);
+}
+
+/* Ensure navbar links are visible in dark mode */
+[data-theme="dark"] .nav-link {
+    color: #ff3333 !important;
+}
+
+[data-theme="dark"] .nav-logo a {
+    color: #ff3333 !important;
+}
+
+/* Fix dropdown menu text in dark mode */
+[data-theme="dark"] .user-dropdown-content a {
+    color: #f8f9fa;
+}
+
+/* Ensure headings are visible - with RED color */
+[data-theme="dark"] h1, 
+[data-theme="dark"] h2, 
+[data-theme="dark"] h3, 
+[data-theme="dark"] h4, 
+[data-theme="dark"] h5, 
+[data-theme="dark"] h6 {
+    color: #ff3333 !important;
+}
+
+/* Fix for footer text in dark mode - with RED color */
+[data-theme="dark"] .site-footer,
+[data-theme="dark"] .footer-links a,
+[data-theme="dark"] .contact-info li,
+[data-theme="dark"] .footer-bottom-links a {
+    color: #ff3333 !important;
+}
+
+/* Enhance contrast for inputs and buttons - with RED color */
+[data-theme="dark"] input, 
+[data-theme="dark"] select, 
+[data-theme="dark"] textarea {
+    background-color: #343a40;
+    color: #ff3333 !important;
+    border-color: #495057;
+}
+
+/* Fix for cards and content - with RED color */
+[data-theme="dark"] .card, 
+[data-theme="dark"] .post-card {
+    background-color: #343a40;
+    color: #ff3333 !important;
+}
+
+[data-theme="dark"] .post-title,
+[data-theme="dark"] .post-description {
+    color: #ff3333 !important;
+}
+
+/* Fix for various interactive elements - with RED color */
+[data-theme="dark"] .btn-outline {
+    color: #ff3333 !important;
+}
+
+[data-theme="dark"] .filter-select,
+[data-theme="dark"] .search-input {
+    background-color: #343a40;
+    color: #ff3333 !important;
+}
+
+/* Fix for dropdown backgrounds - with RED color text */
+[data-theme="dark"] .dropdown-content,
+[data-theme="dark"] .user-dropdown-content {
+    background-color: #343a40;
+    border-color: #495057;
+}
+
+/* Add general rule for all text in dark mode */
+[data-theme="dark"] p,
+[data-theme="dark"] span,
+[data-theme="dark"] div,
+[data-theme="dark"] a,
+[data-theme="dark"] li,
+[data-theme="dark"] label,
+[data-theme="dark"] button,
+[data-theme="dark"] td,
+[data-theme="dark"] th {
+    color: #ff3333 !important;
+}
+
+/* Additional fix for user dropdown links */
+[data-theme="dark"] .user-dropdown-content a {
+    color: #ff3333 !important;
+}

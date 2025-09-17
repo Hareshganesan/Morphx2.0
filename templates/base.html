@@ -3,31 +3,370 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}{% endblock %}</title>
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="Campus Live Dashboard - Real-time updates on campus resources">
+    <meta name="author" content="MorphX">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <!-- Immediate theme fix script to prevent flash of unstyled content -->
+    <script src="{{ url_for('static', filename='js/theme-immediate-fix.js') }}"></script>
+    <title>{% block title %}MorphX - Campus Resources{% endblock %}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/notifications.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/enhanced-forms.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/create-post.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/color-schemes.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/layout-system.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/card-components.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ui-effects.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navigation.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/footer.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/button-effects.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/data-tables.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/stats-charts.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/loading-animations.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/modern-toast.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/scroll-animations.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/animation-demo.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme-switcher.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/skeleton-loaders.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dark-mode-fixes.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/high-contrast-red.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
-    <nav>
-        <a href="/">Home</a>
-        <a href="/about">About</a>
-        <a href="/login">Login</a>
-        <a href="/register">Register</a>
-        <a href="/profile">Profile</a>
-        {% if session['username'] %}
-            <span>Welcome, {{ session['username'] }}!</span>
-            <a href="/logout">Logout</a>
-        {% else %}
-            <a href="/login">Login</a>
-            <a href="/register">Register</a>
-        {% endif %}
-        {% if session.get('is_admin') %}
-            <a href="/admin">Admin</a>
-        {% endif %}
+    <nav class="main-nav">
+        <div class="container">
+            <div class="nav-wrapper flex justify-between items-center">
+                <div class="nav-logo">
+                    <a href="/" class="flex items-center">
+                        <i class="fas fa-building-columns text-primary mr-sm"></i>
+                        <span>MorphX</span>
+                    </a>
+                </div>
+                
+                <div class="nav-toggle" id="navToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                
+                <div class="nav-menu" id="navMenu">
+                    <ul class="nav-links">
+                        <li class="nav-item"><a href="/" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                        <li class="nav-item"><a href="/about" class="nav-link"><i class="fas fa-info-circle"></i> About</a></li>
+                        {% if session['username'] %}
+                            <li class="nav-item"><a href="/profile" class="nav-link"><i class="fas fa-user"></i> Profile</a></li>
+                            <li class="nav-item"><a href="/subscriptions" class="nav-link"><i class="fas fa-bell"></i> Subscriptions</a></li>
+                            <li class="nav-item">
+                                <a href="/notifications" class="nav-link notifications-icon">
+                                    <i class="fas fa-bell"></i>
+                                    {% if unread_notification_count and unread_notification_count > 0 %}
+                                        <span class="notification-badge">{{ unread_notification_count }}</span>
+                                    {% endif %}
+                                </a>
+                            </li>
+                            {% if session.get('is_admin') %}
+                                <li class="nav-item"><a href="/admin" class="nav-link admin-link"><i class="fas fa-shield-alt"></i> Admin</a></li>
+                            {% endif %}
+                            <li class="nav-item">
+                                <div class="theme-switch-wrapper">
+                                    <label class="theme-switch" for="theme-toggle">
+                                        <input type="checkbox" id="theme-toggle">
+                                        <span class="slider">
+                                            <i class="fas fa-sun"></i>
+                                            <i class="fas fa-moon"></i>
+                                        </span>
+                                    </label>
+                                </div>
+                            </li>
+                            <li class="nav-item">
+                                <div class="user-dropdown">
+                                    <button class="user-dropdown-btn">
+                                        <i class="fas fa-user-circle"></i>
+                                        <span>{{ session['username'] }}</span>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </button>
+                                    <div class="user-dropdown-content">
+                                        <a href="/profile"><i class="fas fa-id-card"></i> Profile</a>
+                                        <a href="/subscriptions"><i class="fas fa-bell"></i> Subscriptions</a>
+                                        <a href="/notifications"><i class="fas fa-envelope"></i> Notifications</a>
+                                        {% if session.get('is_admin') %}
+                                            <a href="/admin"><i class="fas fa-shield-alt"></i> Admin</a>
+                                        {% endif %}
+                                        <div class="dropdown-divider"></div>
+                                        <a href="/logout" class="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                                    </div>
+                                </div>
+                            </li>
+                        {% else %}
+                            <li class="nav-item">
+                                <div class="theme-switch-wrapper">
+                                    <label class="theme-switch" for="theme-toggle">
+                                        <input type="checkbox" id="theme-toggle">
+                                        <span class="slider">
+                                            <i class="fas fa-sun"></i>
+                                            <i class="fas fa-moon"></i>
+                                        </span>
+                                    </label>
+                                </div>
+                            </li>
+                            <li class="nav-item"><a href="/login" class="nav-link"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+                            <li class="nav-item"><a href="/register" class="nav-link btn btn-primary btn-sm"><i class="fas fa-user-plus"></i> Register</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </div>
     </nav>
+
     <div class="container">
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">
+                            {{ message }}
+                            <button class="close-btn" onclick="this.parentElement.style.display='none';">&times;</button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
         {% block content %}{% endblock %}
     </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content grid grid-3 md-grid-2 sm-grid-1 gap-lg">
+                <div class="footer-section">
+                    <h3 class="footer-title"><i class="fas fa-building-columns"></i> MorphX</h3>
+                    <p class="footer-description">
+                        Real-time campus monitoring system providing up-to-date information about resources, 
+                        crowd levels, and services to improve campus experience.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="/"><i class="fas fa-angle-right"></i> Home</a></li>
+                        <li><a href="/about"><i class="fas fa-angle-right"></i> About</a></li>
+                        <li><a href="/profile"><i class="fas fa-angle-right"></i> Profile</a></li>
+                        <li><a href="/subscriptions"><i class="fas fa-angle-right"></i> Subscriptions</a></li>
+                        <li><a href="/notifications"><i class="fas fa-angle-right"></i> Notifications</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Contact Us</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 University Ave, Campus</li>
+                        <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@morphx.edu</li>
+                        <li><i class="fas fa-clock"></i> Mon-Fri: 8:00 AM - 5:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 MorphX. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/data-tables.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/modern-toast.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/scroll-animations.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/theme-switcher.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/skeleton-loaders.js') }}"></script>
+    
+    <!-- Modern UI Effects Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile navigation toggle
+            const navToggle = document.getElementById('navToggle');
+            const navMenu = document.getElementById('navMenu');
+            
+            if (navToggle && navMenu) {
+                navToggle.addEventListener('click', function() {
+                    navMenu.classList.toggle('active');
+                    navToggle.querySelector('i').classList.toggle('fa-bars');
+                    navToggle.querySelector('i').classList.toggle('fa-times');
+                });
+            }
+            
+            // Scrolled navigation effect
+            window.addEventListener('scroll', function() {
+                const nav = document.querySelector('.main-nav');
+                if (nav) {
+                    if (window.scrollY > 10) {
+                        nav.classList.add('scrolled');
+                    } else {
+                        nav.classList.remove('scrolled');
+                    }
+                }
+                
+                // Back to top button
+                const backToTop = document.getElementById('backToTop');
+                if (backToTop) {
+                    if (window.scrollY > 300) {
+                        backToTop.classList.add('visible');
+                    } else {
+                        backToTop.classList.remove('visible');
+                    }
+                }
+            });
+            
+            // Back to top functionality
+            const backToTop = document.getElementById('backToTop');
+            if (backToTop) {
+                backToTop.addEventListener('click', function() {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+            
+            // Fade in sections on scroll
+            const fadeElements = document.querySelectorAll('.fade-in-section');
+            
+            if ('IntersectionObserver' in window) {
+                const fadeInObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                        }
+                    });
+                }, { threshold: 0.1 });
+                
+                fadeElements.forEach(element => {
+                    fadeInObserver.observe(element);
+                });
+            } else {
+                // Fallback for browsers that don't support IntersectionObserver
+                fadeElements.forEach(element => {
+                    element.classList.add('is-visible');
+                });
+            }
+            
+            // Add page transition class to container
+            const container = document.querySelector('.container');
+            if (container) {
+                container.classList.add('page-transition');
+            }
+            
+            // Add ripple effect to buttons
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.classList.add('ripple');
+            });
+            
+            // Initialize tooltips
+            const tooltips = document.querySelectorAll('[data-tooltip]');
+            tooltips.forEach(tooltip => {
+                const text = tooltip.getAttribute('data-tooltip');
+                if (text) {
+                    tooltip.classList.add('tooltip');
+                    const tooltipText = document.createElement('span');
+                    tooltipText.className = 'tooltip-text';
+                    tooltipText.innerText = text;
+                    tooltip.appendChild(tooltipText);
+                }
+            });
+            
+            // Convert flash messages to modern toast notifications
+            const flashMessages = document.querySelectorAll('.flash-message');
+            flashMessages.forEach(function(message) {
+                const type = message.classList.contains('success') ? 'success' : 
+                             message.classList.contains('error') ? 'error' :
+                             message.classList.contains('warning') ? 'warning' : 'info';
+                
+                morphxToast.custom({
+                    type: type,
+                    message: message.textContent.trim(),
+                    position: 'top-right',
+                    animation: 'slide-in-right',
+                    theme: 'default'
+                });
+                
+                // Hide original flash message
+                message.style.display = 'none';
+            });
+            
+            // Set CSRF token for AJAX requests
+            const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+            
+            // Initialize loading overlay for forms
+            const forms = document.querySelectorAll('form[data-loading="true"]');
+            forms.forEach(form => {
+                form.addEventListener('submit', function() {
+                    // Create loading overlay
+                    const overlay = document.createElement('div');
+                    overlay.className = 'loading-overlay';
+                    
+                    const spinner = document.createElement('div');
+                    spinner.className = 'spinner spinner-border spinner-lg spinner-primary';
+                    
+                    const loadingText = document.createElement('div');
+                    loadingText.className = 'loading-text';
+                    loadingText.textContent = 'Processing...';
+                    
+                    overlay.appendChild(spinner);
+                    overlay.appendChild(loadingText);
+                    document.body.appendChild(overlay);
+                    
+                    // Show the overlay
+                    setTimeout(() => {
+                        overlay.classList.add('active');
+                    }, 10);
+                });
+            });
+            
+            // Initialize lazy loading for images
+            if ('IntersectionObserver' in window) {
+                const lazyImages = document.querySelectorAll('[data-src]');
+                const imageObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const img = entry.target;
+                            img.src = img.dataset.src;
+                            img.removeAttribute('data-src');
+                            imageObserver.unobserve(img);
+                        }
+                    });
+                });
+                
+                lazyImages.forEach(img => {
+                    imageObserver.observe(img);
+                });
+            }
+        });
+        
+        // Function to show toast notifications (legacy support)
+        function showToast(message, type = 'info') {
+            morphxToast[type](message);
+        }
+    </script>
+    
+    {% block scripts %}{% endblock %}
 </body>
 </html>

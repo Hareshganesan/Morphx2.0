@@ -1,12 +1,158 @@
 {% extends 'base.html' %}
 
-{% block title %}About{% endblock %}
+{% block title %}About | MorphX{% endblock %}
 
 {% block content %}
-    <h1>About the Campus Live Dashboard</h1>
-    <p>This is the about page.</p>
-<p>Welcome to Campus Live Dashboard!</p>
-    <p>This platform helps the community stay updated with real-time information and resources on campus.</p>
-    <p>Easily share, view, and interact with posts contributed by users.</p>
-    <p>Enjoy exploring!</p>
+<div class="page-header" data-scroll="fade-in">
+    <h1 data-scroll="slide-down">About MorphX</h1>
+    <p class="lead" data-scroll="slide-up">Campus Resource Monitoring System</p>
+</div>
+
+<div class="section" data-scroll="fade-in">
+    <div class="section-title" data-scroll="slide-up">
+        <h2>Our Mission</h2>
+    </div>
+    
+    <div class="card shadow mb-lg" data-scroll="slide-up">
+        <div class="card-body">
+            <p>MorphX is a cutting-edge campus resource monitoring platform designed to provide students, faculty, and staff with real-time information about campus facilities and services.</p>
+            
+            <p>Our platform enables users to:</p>
+            <ul>
+                <li>View real-time status updates for campus resources</li>
+                <li>Contribute updates about resources they've visited</li>
+                <li>Subscribe to resources they care about</li>
+                <li>Receive notifications when resource statuses change</li>
+                <li>Filter and search for resources based on various criteria</li>
+            </ul>
+            
+            <p>By crowdsourcing this information, we create a living, breathing system that benefits everyone in the campus community.</p>
+        </div>
+    </div>
+</div>
+
+<div class="section" data-scroll="fade-in">
+    <div class="section-title" data-scroll="slide-up">
+        <h2>Feature Demonstrations</h2>
+    </div>
+    
+    <div class="grid grid-3 md-grid-2 sm-grid-1 gap-lg">
+        <div class="card shadow" data-scroll="slide-up">
+            <div class="card-header">
+                <h3>UI Components</h3>
+            </div>
+            <div class="card-body">
+                <p>Explore our comprehensive library of UI components that make MorphX visually stunning and highly functional.</p>
+                <p>See buttons, cards, forms, tables, and more in action.</p>
+                <a href="{{ url_for('ui_components') }}" class="btn btn-primary mt-md">
+                    <i class="fas fa-palette"></i> View UI Components
+                </a>
+            </div>
+        </div>
+        
+        <div class="card shadow" data-scroll="slide-up" data-scroll-delay="100">
+            <div class="card-header">
+                <h3>Skeleton Loaders</h3>
+            </div>
+            <div class="card-body">
+                <p>Experience our advanced skeleton loading screens that improve perceived performance and user experience.</p>
+                <p>See how content loads smoothly with placeholders that match the final content.</p>
+                <a href="{{ url_for('skeleton_demo') }}" class="btn btn-primary mt-md">
+                    <i class="fas fa-spinner"></i> View Skeleton Loaders
+                </a>
+            </div>
+        </div>
+        
+        <div class="card shadow" data-scroll="slide-up" data-scroll-delay="200">
+            <div class="card-header">
+                <h3>Theme Switcher</h3>
+            </div>
+            <div class="card-body">
+                <p>Try our dynamic theme switcher that allows users to toggle between light and dark modes.</p>
+                <p>Your preference is automatically saved and applied across the entire platform.</p>
+                <button id="demoThemeBtn" class="btn btn-primary mt-md">
+                    <i class="fas fa-moon"></i> Toggle Theme
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="section" data-scroll="fade-in">
+    <div class="section-title" data-scroll="slide-up">
+        <h2>Technology Stack</h2>
+    </div>
+    
+    <div class="card shadow" data-scroll="slide-up">
+        <div class="card-body">
+            <div class="grid grid-4 md-grid-2 sm-grid-1 gap-md">
+                <div class="tech-item">
+                    <i class="fab fa-python fa-3x text-primary"></i>
+                    <h4>Flask</h4>
+                    <p>Python web framework for building the backend</p>
+                </div>
+                
+                <div class="tech-item">
+                    <i class="fab fa-js fa-3x text-warning"></i>
+                    <h4>JavaScript</h4>
+                    <p>Modern ES6+ for interactive UI features</p>
+                </div>
+                
+                <div class="tech-item">
+                    <i class="fab fa-css3-alt fa-3x text-info"></i>
+                    <h4>CSS3</h4>
+                    <p>Advanced styling with custom variables and animations</p>
+                </div>
+                
+                <div class="tech-item">
+                    <i class="fas fa-database fa-3x text-success"></i>
+                    <h4>Supabase</h4>
+                    <p>Backend-as-a-Service for data storage and authentication</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Demo theme toggle button
+        const demoThemeBtn = document.getElementById('demoThemeBtn');
+        if (demoThemeBtn) {
+            demoThemeBtn.addEventListener('click', function() {
+                // Get current theme
+                const isDarkMode = document.documentElement.getAttribute('data-theme') === 'dark';
+                
+                // Toggle theme
+                if (isDarkMode) {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                    localStorage.setItem('theme', 'light');
+                    this.innerHTML = '<i class="fas fa-moon"></i> Switch to Dark Mode';
+                } else {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('theme', 'dark');
+                    this.innerHTML = '<i class="fas fa-sun"></i> Switch to Light Mode';
+                }
+                
+                // Show toast
+                morphxToast.info({
+                    title: 'Theme Updated',
+                    message: `Switched to ${isDarkMode ? 'light' : 'dark'} mode.`,
+                    position: 'top-right',
+                    animation: 'slide-in-right'
+                });
+            });
+            
+            // Set initial button text based on current theme
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                demoThemeBtn.innerHTML = '<i class="fas fa-sun"></i> Switch to Light Mode';
+            } else {
+                demoThemeBtn.innerHTML = '<i class="fas fa-moon"></i> Switch to Dark Mode';
+            }
+        }
+    });
+</script>
 {% endblock %}

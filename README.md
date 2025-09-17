@@ -54,6 +54,30 @@ class Config:
 
 ---
 
+## **Supabase Setup**
+
+1. **Create a Supabase Project**:
+   - Sign up at [supabase.com](https://supabase.com)
+   - Create a new project
+   - Get your project URL and API key
+
+2. **Setup Environment Variables**:
+   - Create a `.env` file in the project root:
+   ```
+   SUPABASE_URL=your_supabase_url
+   SUPABASE_KEY=your_supabase_key
+   SECRET_KEY=your_secret_key
+   ADMIN_EMAILS=admin1@example.com,admin2@example.com
+   ```
+
+3. **Create Storage Bucket for Images**:
+   - In your Supabase dashboard, go to "Storage"
+   - Create a new bucket named `resource_images`
+   - Set the bucket's privacy settings to "Public"
+   - Create a policy allowing authenticated users to upload files
+
+---
+
 ## **Supabase Database Structure (Collections)**
 
 ### `resources`  
@@ -74,10 +98,42 @@ Tracks real-time/dynamic updates on resources
 - `user_id` (UUID): (user posting the status)
 - `created_at` (Timestamp)
 
-### `upvotes`  
-Handles resource upvotes & prevents duplicates per user
+### `user_roles`  
+Manages user roles and permissions
 - `id` (UUID): Primary key
+- `user_id` (UUID): Foreign key to auth.users
+- `role` (String): User role (e.g., 'admin', 'moderator')
+- `created_at` (Timestamp)
+
+### `reports`  
+Tracks user reports of inappropriate content
+- `id` (UUID): Primary key
+- `reporter_id` (UUID): User ID who reported the content
+- `content_id` (UUID): ID of the reported content
+- `content_type` (String): Type of content ('resource', 'status')
+- `reason` (String): Reason for report
+- `description` (Text): Details about the report
+- `status` (String): Report status ('pending', 'reviewed', 'resolved')
+- `created_at` (Timestamp)
+- `updated_at` (Timestamp)
+
+### `subscriptions`  
+Tracks which users are subscribed to which resources
+- `id` (UUID): Primary key
+- `user_id` (UUID): Foreign key to auth.users
 - `resource_id` (UUID): Foreign key to resources
+- `created_at` (Timestamp)
+
+### `notifications`  
+Stores notifications for users about resource updates
+- `id` (UUID): Primary key
+- `user_id` (UUID): Foreign key to auth.users
+- `resource_id` (UUID): Foreign key to resources
+- `message` (Text): Notification message
+- `read` (Boolean): Whether the notification has been read
+- `created_at` (Timestamp)
+
+---
 - `user_id` (UUID): Who upvoted
 - `created_at` (Timestamp)
 
@@ -90,6 +146,41 @@ Handles resource upvotes & prevents duplicates per user
 - `created_at` (Timestamp)
 
 **Schema SQL:** [Link](https://sntry.cc/morphx_schema)
+
+---
+
+## **Features**
+
+1. **Real-time Status Updates**  
+   Post and view live updates about campus resources, including:
+   - Crowd levels
+   - Chip/food availability
+   - Queue length
+   - Status messages
+
+2. **User Authentication**  
+   Secure login and registration with Supabase Auth
+
+3. **Upvote System**  
+   Rate and prioritize the most useful/accurate updates
+
+4. **Mobile-Responsive Design**  
+   Works on all device sizes from phones to desktops
+
+5. **Resource Management**  
+   Add new campus resources and update existing ones
+
+6. **Subscription & Notification System**  
+   - Subscribe to resources you care about
+   - Receive notifications when resources are updated
+   - Get alerts about changes in crowd levels, chip availability, or queue length
+   - Manage all your subscriptions in one place
+
+7. **Image Upload**  
+   Add photos to resources for better visualization
+
+8. **Admin Dashboard**  
+   Comprehensive admin interface for managing users, resources, and content
 
 ---
 

@@ -1,0 +1,393 @@
+/* Advanced UI Animations and Effects */
+
+:root {
+    --transition-quick: 0.2s;
+    --transition-medium: 0.3s;
+    --transition-slow: 0.5s;
+    --cubic-bezier: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Smooth page transitions */
+.page-transition {
+    animation: fadeIn var(--transition-medium) ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Card hover effects */
+.card {
+    transition: transform var(--transition-medium), 
+                box-shadow var(--transition-medium),
+                border-color var(--transition-medium);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    border-color: var(--primary-color);
+}
+
+/* Button hover animations */
+.btn {
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0;
+    height: 0;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width var(--transition-medium), height var(--transition-medium);
+    z-index: -1;
+}
+
+.btn:hover::after {
+    width: 300%;
+    height: 300%;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* Pulse animation for notifications */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.notification-badge {
+    animation: pulse 2s infinite;
+}
+
+/* Shimmer effect for loading states */
+.shimmer {
+    background: linear-gradient(90deg, 
+                #f0f0f0 0%, 
+                #f8f8f8 50%, 
+                #f0f0f0 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* Fade in animation for toasts */
+.toast {
+    animation: slideUp var(--transition-medium) var(--cubic-bezier);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Progress bars animation */
+.progress-bar .bar {
+    transition: width var(--transition-slow) ease-out;
+}
+
+/* Input focus effects */
+input:focus, 
+textarea:focus, 
+select:focus {
+    transition: all var(--transition-quick);
+    box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.3);
+}
+
+/* Dropdown menu animations */
+.dropdown-menu {
+    transform-origin: top center;
+    animation: dropdownOpen var(--transition-quick) var(--cubic-bezier);
+}
+
+@keyframes dropdownOpen {
+    from {
+        opacity: 0;
+        transform: scaleY(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+}
+
+/* Tooltip animations */
+.tooltip {
+    position: relative;
+}
+
+.tooltip .tooltip-text {
+    position: absolute;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    text-align: center;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    visibility: hidden;
+    opacity: 0;
+    transition: all var(--transition-quick);
+    z-index: 100;
+}
+
+.tooltip .tooltip-text::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 5px;
+    border-style: solid;
+    border-color: rgba(0, 0, 0, 0.8) transparent transparent transparent;
+}
+
+.tooltip:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Skeleton loading animation */
+.skeleton {
+    background: linear-gradient(90deg, 
+                #f0f0f0 0%, 
+                #f8f8f8 50%, 
+                #f0f0f0 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 4px;
+    height: 16px;
+    margin-bottom: 8px;
+}
+
+.skeleton.title {
+    height: 24px;
+    width: 70%;
+}
+
+.skeleton.text {
+    height: 16px;
+    width: 100%;
+}
+
+.skeleton.circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+.skeleton.button {
+    height: 40px;
+    width: 120px;
+    border-radius: 6px;
+}
+
+/* Icon animations */
+.icon-spin {
+    animation: spin 2s linear infinite;
+}
+
+.icon-pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Fade in sections on scroll */
+.fade-in-section {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity var(--transition-medium), transform var(--transition-medium);
+}
+
+.fade-in-section.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Modern toggle switch */
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: var(--transition-quick);
+    border-radius: 24px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: var(--transition-quick);
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--primary-color);
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+/* Material Design ripple effect */
+.ripple {
+    position: relative;
+    overflow: hidden;
+}
+
+.ripple:after {
+    content: "";
+    display: block;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    background-image: radial-gradient(circle, #fff 10%, transparent 10.01%);
+    background-repeat: no-repeat;
+    background-position: 50%;
+    transform: scale(10, 10);
+    opacity: 0;
+    transition: transform 0.5s, opacity 1s;
+}
+
+.ripple:active:after {
+    transform: scale(0, 0);
+    opacity: 0.3;
+    transition: 0s;
+}
+
+/* Dark mode toggle effect */
+.dark-mode-toggle {
+    position: relative;
+    width: 60px;
+    height: 30px;
+    border-radius: 15px;
+    background: linear-gradient(45deg, #2b3252, #0d1b3e);
+    cursor: pointer;
+    transition: var(--transition-medium);
+    overflow: hidden;
+}
+
+.dark-mode-toggle:before {
+    content: "🌙";
+    position: absolute;
+    top: 4px;
+    left: 7px;
+    font-size: 18px;
+    transition: var(--transition-medium);
+}
+
+.dark-mode-toggle.active {
+    background: linear-gradient(45deg, #fad02c, #ff6b6b);
+}
+
+.dark-mode-toggle.active:before {
+    content: "☀️";
+    left: 33px;
+}
+
+/* 3D button effect */
+.btn-3d {
+    box-shadow: 0 4px 0 rgb(0 0 0 / 20%);
+    transform: translateY(0);
+    transition: transform var(--transition-quick), box-shadow var(--transition-quick);
+}
+
+.btn-3d:active {
+    box-shadow: 0 0 0 rgb(0 0 0 / 20%);
+    transform: translateY(4px);
+}
